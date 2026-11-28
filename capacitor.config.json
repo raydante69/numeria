@@ -1,0 +1,8 @@
+{
+  "appId": "com.raydante.numeria",
+  "appName": "Numéria",
+  "webDir": "docs",
+  "backgroundColor": "#16152E",
+  "ios": { "contentInset": "never" },
+  "android": { "backgroundColor": "#16152E" }
+}

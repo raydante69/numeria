@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#16152E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Numéria">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>Numéria</title>
+<style>
+:root{--bg:#16152E;--card:#232147;--txt:#fff;--world:#2EC4B6;--star:#FFD23F;--bad:#FF5A5F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none}
+#app{position:fixed;inset:0;display:flex;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{position:relative;width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;padding:10px 16px 16px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{font:inherit;color:inherit;border:0;background:var(--card);border-radius:16px;cursor:pointer;min-height:48px;transition:transform .08s}
+button:active{transform:scale(.94)}
+.big{background:var(--world);color:var(--bg);font-size:22px;font-weight:800;padding:16px 28px;width:100%;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.sec{font-weight:700;padding:12px 18px}
+.icon{width:48px;height:48px;font-size:24px;display:grid;place-items:center;flex:none}
+/* accueil */
+.home{align-items:center;justify-content:center;gap:14px;text-align:center}
+.snd{position:absolute;top:10px;right:16px}
+.logo{display:grid;grid-template-columns:repeat(2,54px);gap:8px;margin-bottom:8px;transform:rotate(-6deg)}
+.logo span{height:54px;border-radius:14px;background:var(--world);color:var(--bg);font-size:30px;font-weight:900;display:grid;place-items:center}
+.logo span.q{background:var(--star)}
+h1{font-size:46px;font-weight:900;letter-spacing:-1px}
+.tag{opacity:.75}
+.pill{background:var(--card);padding:8px 16px;border-radius:99px;font-weight:700}
+.how{opacity:.6;font-size:14px;max-width:260px}
+.home .big{max-width:280px;margin-top:12px}
+/* barre du haut */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px}
+.ttl{text-align:center;font-weight:800;font-size:20px;line-height:1.15}
+.ttl small{display:block;font-size:12px;font-weight:600;opacity:.6;text-transform:uppercase;letter-spacing:1px}
+.pill.sm{font-size:14px;padding:6px 12px;flex:none}
+/* carte */
+.path{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 24px;-webkit-overflow-scrolling:touch}
+.nw{display:flex;flex-direction:column;align-items:center}
+.node{width:64px;height:64px;border-radius:50%;background:var(--world);color:var(--bg);font-size:24px;font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.node.locked{background:var(--card);color:var(--txt);opacity:.55;font-size:20px;box-shadow:none}
+.node.cur{animation:pulse 1.4s infinite}
+.node.boss{width:80px;height:80px;font-size:34px}
+@keyframes pulse{50%{box-shadow:0 5px 0 rgba(0,0,0,.3),0 0 0 10px rgba(46,196,182,.25)}}
+.nst{font-size:15px;color:var(--star);height:20px;letter-spacing:2px}
+.nst .off{color:var(--txt);opacity:.2}
+.soon{margin-top:22px;width:100%;background:var(--card);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;opacity:.7}
+.more{opacity:.5;font-size:14px;margin-top:8px}
+/* niveau */
+.puzzle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0;overflow-y:auto;padding:6px 0}
+.q{text-align:center;font-size:17px;opacity:.85;max-width:320px}
+.viz{width:100%;display:flex;justify-content:center}
+.cell{display:grid;place-items:center;aspect-ratio:1;min-width:0;background:var(--card);border-radius:12px;font-weight:800;font-size:clamp(16px,6vw,28px)}
+.cell.q{background:var(--star);color:var(--bg)}
+.seq{display:grid;gap:6px;width:100%;max-width:400px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:8px}
+.row .cell{width:56px}
+.op{font-size:22px;font-weight:800;opacity:.7;width:24px;text-align:center}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.prow{display:flex;gap:6px}
+.prow .cell{width:66px;height:52px;aspect-ratio:auto}
+.circles{display:flex;gap:4px;width:100%;justify-content:center}
+.circ{width:32%;max-width:130px;overflow:visible}
+.ring{fill:var(--card);stroke:var(--world);stroke-width:3}
+.ctr{fill:var(--txt);font-size:24px;font-weight:900;text-anchor:middle;dominant-baseline:central}
+.dot{fill:var(--world)}.dot.q{fill:var(--star)}
+.dn{fill:var(--bg);font-size:13px;font-weight:900;text-anchor:middle;dominant-baseline:central}
+.hint.used{opacity:.35}
+.hintbox{background:var(--card);border-left:4px solid var(--star);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.35;max-width:340px;display:flex;flex-direction:column;gap:10px}
+.hintbox .row2 button{background:var(--bg)}
+.answer{margin:8px auto 12px;min-width:150px;height:64px;padding:0 20px;border-radius:18px;background:var(--card);border:3px solid var(--world);display:grid;place-items:center;font-size:36px;font-weight:900;letter-spacing:2px}
+.answer.empty{color:rgba(255,255,255,.35)}
+.answer.bad{border-color:var(--bad);color:var(--bad);animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{height:58px;font-size:26px;font-weight:800}
+.pad .ok{background:var(--world);color:var(--bg)}
+/* victoire */
+.overlay{position:absolute;inset:0;background:rgba(10,10,25,.78);display:flex;align-items:center;justify-content:center;padding:20px;animation:in .2s}
+.win{background:var(--card);border-radius:24px;padding:24px 20px;width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.win h2{font-size:30px;font-weight:900}
+.stars{font-size:54px;display:flex;justify-content:center;gap:6px;line-height:1}
+.st{color:var(--txt);opacity:.15}
+.st.on{color:var(--star);opacity:0;animation:pop .4s forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(-30deg)}70%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+.exp{font-size:16px;line-height:1.4}
+.tip{font-size:14px;opacity:.7}
+.row2{display:flex;gap:8px}.row2 button{flex:1}
+.win .sec{background:var(--bg)}
+/* petits écrans (iPhone SE…) */
+@media (max-height:700px){.pad button{height:50px}.answer{height:54px;font-size:30px;margin:4px auto 8px}.row .cell{width:48px}.prow .cell{height:46px}.puzzle{gap:10px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== RÉGLAGES DU JEU : tout se change ici ===== */
+const CONFIG = {
+  colors: { bg:'#16152E', card:'#232147', txt:'#FFFFFF', world:'#2EC4B6', star:'#FFD23F', bad:'#FF5A5F' },
+  maxDigits: 4,
+  storageKey: 'numeria_v1',
+  worldName: 'Les bases',
+  comingSoon: 'Symboles',          // nom du prochain monde
+  otherWorlds: 8,                  // mondes après le prochain
+  levels: [
+    { viz:{type:'seq', items:[2,4,6,8,'?']}, answer:10,
+      q:'Quel nombre vient ensuite ?',
+      hint:'Regarde de combien on avance à chaque fois.',
+      explain:'On ajoute 2 à chaque fois : 8 + 2 = 10.' },
+    { viz:{type:'seq', items:[25,20,15,10,'?']}, answer:5,
+      q:'Quel nombre vient ensuite ?',
+      hint:'Cette fois, les nombres descendent.',
+      explain:'On enlève 5 à chaque fois : 10 − 5 = 5.' },
+    { viz:{type:'rows', rows:[[7,2,9],[5,6,11],[8,4,'?']]}, answer:12,
+      q:'Trouve la règle ◯, puis le nombre qui manque.',
+      hint:'7 et 2 donnent 9. Quel calcul simple fait ça ?',
+      explain:'◯ veut dire +. Donc 8 + 4 = 12.' },
+    { viz:{type:'pyr', rows:[['?'],[7,6],[3,4,2]]}, answer:13,
+      q:'Trouve la brique du haut.',
+      hint:'3 + 4 = 7. Chaque brique = la somme des deux briques en dessous.',
+      explain:'Chaque brique = la somme des deux en dessous : 7 + 6 = 13.' },
+    { viz:{type:'rows', rows:[[9,3,6],[15,8,7],[20,6,'?']]}, answer:14,
+      q:'Trouve la règle ◯, puis le nombre qui manque.',
+      hint:'Ici, le résultat est plus petit que le premier nombre.',
+      explain:'◯ veut dire −. Donc 20 − 6 = 14.' },
+    { viz:{type:'pyr', rows:[[20],[9,11],[4,'?',6]]}, answer:5,
+      q:'Trouve la brique qui manque.',
+      hint:'Même règle que la pyramide d\'avant : 4 + ? = 9.',
+      explain:'4 + 5 = 9 et 5 + 6 = 11. Puis 9 + 11 = 20.' },
+    { viz:{type:'seq', items:[1,2,4,7,11,'?']}, answer:16,
+      q:'Quel nombre vient ensuite ?',
+      hint:'Regarde les écarts : +1, +2, +3…',
+      explain:'L\'écart grandit de 1 à chaque fois : 11 + 5 = 16.' },
+    { viz:{type:'circles', circles:[{out:[2,7,4],c:13},{out:[5,1,8],c:14},{out:[3,6,'?'],c:18}]}, answer:9,
+      q:'Trouve le nombre qui manque dans le dernier cercle.',
+      hint:'Le nombre du centre = la somme des 3 nombres autour.',
+      explain:'3 + 6 + 9 = 18.' },
+    { viz:{type:'seq', items:[1,1,2,3,5,8,'?']}, answer:13,
+      q:'Quel nombre vient ensuite ?',
+      hint:'Additionne les deux nombres juste avant.',
+      explain:'Chaque nombre = la somme des deux d\'avant : 5 + 8 = 13.' },
+    { viz:{type:'seq', items:[3,20,6,17,9,14,'?']}, answer:12, boss:true,
+      q:'BOSS : quel nombre vient ensuite ?',
+      hint:'Deux suites sont mélangées. Lis un nombre sur deux.',
+      explain:'3, 6, 9, 12 (+3) et 20, 17, 14 (−3). Le suivant est donc 12.' }
+  ]
+};
+
+/* ===== Sauvegarde ===== */
+const L = CONFIG.levels;
+function load(){ try{ const s=JSON.parse(localStorage.getItem(CONFIG.storageKey)); if(s && Array.isArray(s.best)) return s; }catch(e){} return {best:[], sound:true}; }
+function persist(){ try{ localStorage.setItem(CONFIG.storageKey, JSON.stringify(save)); }catch(e){} }
+let save = load();
+const best = i => save.best[i] || 0;
+const unlocked = i => i===0 || best(i-1) > 0;
+const totalStars = () => L.reduce((s,_,i)=>s+best(i),0);
+
+/* ===== Sons (faits en code) ===== */
+let actx;
+function sfx(kind){
+  if(!save.sound) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const notes = {tap:[[660,0,.05]], good:[[523,0,.14],[784,.11,.22]], bad:[[170,0,.25]], star:[[988,0,.18]]}[kind];
+    notes.forEach(([f,t,d])=>{
+      const o=actx.createOscillator(), g=actx.createGain(), s=actx.currentTime+t;
+      o.type = kind==='bad' ? 'square' : 'sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,s); g.gain.exponentialRampToValueAtTime(kind==='tap'?.04:.18,s+.01); g.gain.exponentialRampToValueAtTime(.0001,s+d);
+      o.connect(g).connect(actx.destination); o.start(s); o.stop(s+d+.02);
+    });
+  }catch(e){}
+}
+const buzz = ms => { try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
+
+/* ===== Écrans ===== */
+const app = document.getElementById('app');
+Object.entries(CONFIG.colors).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
+let screen = 'home', cur = null;
+const starsTxt = n => [1,2,3].map(k=>k<=n?'★':'<span class="off">★</span>').join('');
+
+function renderHome(){
+  screen='home';
+  app.innerHTML = `<div class="screen home">
+    <button class="icon snd" data-act="sound" aria-label="Son">${save.sound?'🔊':'🔇'}</button>
+    <div class="logo"><span>1</span><span>2</span><span>3</span><span class="q">?</span></div>
+    <h1>Numéria</h1>
+    <p class="tag">Énigmes de maths et de logique</p>
+    <div class="pill">⭐ ${totalStars()} / ${L.length*3}</div>
+    <button class="big" data-act="play">${totalStars()?'Continuer':'Jouer'}</button>
+    <p class="how">Trouve le nombre qui manque, tape-le, valide.</p>
+  </div>`;
+}
+
+function renderMap(){
+  screen='map';
+  const off=[-1,0,1,2,1,0,-1,-2,-1,0];
+  const nodes = L.map((lv,i)=>{
+    const u=unlocked(i), isCur=u && !best(i);
+    return `<div class="nw" style="transform:translateX(${off[i]*40}px)">
+      <button class="node ${u?'':'locked'} ${isCur?'cur':''} ${lv.boss?'boss':''}" data-act="${u?'open':'locked'}" data-i="${i}" aria-label="Niveau ${i+1}">${u?(lv.boss?'👑':i+1):'🔒'}</button>
+      <div class="nst">${u?starsTxt(best(i)):''}</div></div>`;
+  }).join('');
+  app.innerHTML = `<div class="screen">
+    <header class="bar">
+      <button class="icon" data-act="home" aria-label="Accueil">‹</button>
+      <div class="ttl"><small>Monde 1</small>${CONFIG.worldName}</div>
+      <div class="pill sm">⭐ ${totalStars()}/${L.length*3}</div>
+    </header>
+    <div class="path">${nodes}
+      <div class="soon"><b>Monde 2 · ${CONFIG.comingSoon}</b><span>🔒 Bientôt</span></div>
+      <p class="more">+ ${CONFIG.otherWorlds} autres mondes à venir</p>
+    </div></div>`;
+  const target = app.querySelector('.node.cur') || app.querySelectorAll('.node:not(.locked)')[L.filter((_,i)=>unlocked(i)).length-1];
+  if(target) target.scrollIntoView({block:'center'});
+}
+
+const cell = v => `<span class="cell${v==='?'?' q':''}">${v}</span>`;
+function circleSVG(c){
+  const pos=[[50,16],[81,70],[19,70]];
+  return `<svg viewBox="0 0 100 100" class="circ"><circle cx="50" cy="52" r="36" class="ring"/>
+    <text x="50" y="52" class="ctr">${c.c}</text>
+    ${c.out.map((n,k)=>`<circle cx="${pos[k][0]}" cy="${pos[k][1]}" r="13" class="dot${n==='?'?' q':''}"/><text x="${pos[k][0]}" y="${pos[k][1]}" class="dn">${n}</text>`).join('')}</svg>`;
+}
+function drawViz(v){
+  if(v.type==='seq') return `<div class="seq" style="grid-template-columns:repeat(${v.items.length},1fr)">${v.items.map(cell).join('')}</div>`;
+  if(v.type==='rows') return `<div class="rows">${v.rows.map(r=>`<div class="row">${cell(r[0])}<span class="op">◯</span>${cell(r[1])}<span class="op">=</span>${cell(r[2])}</div>`).join('')}</div>`;
+  if(v.type==='pyr') return `<div class="pyr">${v.rows.map(r=>`<div class="prow">${r.map(cell).join('')}</div>`).join('')}</div>`;
+  if(v.type==='circles') return `<div class="circles">${v.circles.map(circleSVG).join('')}</div>`;
+  return '';
+}
+
+function openLevel(i){
+  cur = {i, input:'', mistakes:0, hint:false, done:false};
+  screen='level';
+  const lv=L[i];
+  app.innerHTML = `<div class="screen">
+    <header class="bar">
+      <button class="icon" data-act="map" aria-label="Carte">‹</button>
+      <div class="ttl"><small>Monde 1</small>${lv.boss?'👑 Boss':'Niveau '+(i+1)}</div>
+      <button class="icon hint" data-act="hint" aria-label="Indice">💡</button>
+    </header>
+    <div class="puzzle">
+      <p class="q">${lv.q}</p>
+      <div class="viz">${drawViz(lv.viz)}</div>
+      <div id="hintbox"></div>
+    </div>
+    <div class="answer empty" id="answer">?</div>
+    <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="key" data-v="${n}">${n}</button>`).join('')}
+      <button data-act="del" aria-label="Effacer">⌫</button>
+      <button data-act="key" data-v="0">0</button>
+      <button data-act="ok" class="ok" aria-label="Valider">✓</button>
+    </div></div>`;
+}
+
+function showAnswer(){
+  const a=document.getElementById('answer');
+  a.textContent = cur.input || '?';
+  a.classList.toggle('empty', !cur.input);
+}
+function key(d){ if(cur.done || cur.input.length>=CONFIG.maxDigits) return; cur.input = (cur.input==='0'?'':cur.input)+d; showAnswer(); }
+function del(){ if(cur.done) return; cur.input = cur.input.slice(0,-1); showAnswer(); }
+
+function hint(){
+  if(cur.done) return;
+  const box=document.getElementById('hintbox');
+  if(cur.hint){ box.innerHTML=`<div class="hintbox">💡 ${L[cur.i].hint}</div>`; return; }
+  box.innerHTML = `<div class="hintbox">Voir l'indice ? Tu auras 1 ⭐ au maximum.
+    <div class="row2"><button class="sec" data-act="hint-no">Non</button><button class="sec" data-act="hint-yes">Voir</button></div></div>`;
+}
+function hintYes(){
+  cur.hint=true;
+  app.querySelector('.hint').classList.add('used');
+  hint();
+}
+
+function check(){
+  if(cur.done || !cur.input) return;
+  if(parseInt(cur.input,10) === L[cur.i].answer) return win();
+  cur.mistakes++;
+  const a=document.getElementById('answer');
+  a.classList.remove('bad'); void a.offsetWidth; a.classList.add('bad');
+  sfx('bad'); buzz(120);
+  setTimeout(()=>{ a.classList.remove('bad'); cur.input=''; showAnswer(); }, 550);
+}
+
+function win(){
+  cur.done=true;
+  const stars = cur.hint ? 1 : (cur.mistakes ? 2 : 3);
+  if(stars > best(cur.i)){ save.best[cur.i]=stars; persist(); }
+  const last = cur.i === L.length-1;
+  const ov=document.createElement('div');
+  ov.className='overlay';
+  ov.innerHTML = `<div class="win">
+    <h2>${last?'Monde 1 terminé ! 🎉':'Bravo !'}</h2>
+    <div class="stars">${[1,2,3].map(k=>`<span class="st ${k<=stars?'on':''}" style="animation-delay:${.15+k*.18}s">★</span>`).join('')}</div>
+    <p class="exp">${L[cur.i].explain}</p>
+    ${stars<3?'<p class="tip">Rejoue sans indice et sans erreur pour avoir 3 ⭐</p>':''}
+    ${last?`<p class="tip">Le monde 2 « ${CONFIG.comingSoon} » arrive bientôt.</p>`:'<button class="big" data-act="next">Niveau suivant</button>'}
+    <div class="row2"><button class="sec" data-act="retry">Rejouer</button><button class="sec" data-act="map">Carte</button></div>
+  </div>`;
+  app.querySelector('.screen').appendChild(ov);
+  sfx('good'); buzz(40);
+  for(let k=1;k<=stars;k++) setTimeout(()=>sfx('star'), 250+k*180);
+}
+
+/* ===== Touches ===== */
+app.addEventListener('click', e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const act=b.dataset.act;
+  sfx('tap');
+  switch(act){
+    case 'play': renderMap(); break;
+    case 'home': renderHome(); break;
+    case 'map': renderMap(); break;
+    case 'sound': save.sound=!save.sound; persist(); renderHome(); break;
+    case 'open': openLevel(+b.dataset.i); break;
+    case 'locked': buzz(30); break;
+    case 'key': key(b.dataset.v); break;
+    case 'del': del(); break;
+    case 'ok': check(); break;
+    case 'hint': hint(); break;
+    case 'hint-yes': hintYes(); break;
+    case 'hint-no': document.getElementById('hintbox').innerHTML=''; break;
+    case 'next': openLevel(cur.i+1); break;
+    case 'retry': openLevel(cur.i); break;
+  }
+});
+document.addEventListener('keydown', e=>{
+  if(screen!=='level' || !cur || cur.done) return;
+  if(/^[0-9]$/.test(e.key)) key(e.key);
+  else if(e.key==='Backspace') del();
+  else if(e.key==='Enter') check();
+});
+
+/* ===== Mode hors ligne (site web seulement, pas dans l'appli des stores) ===== */
+if('serviceWorker' in navigator && location.protocol==='https:' && !window.Capacitor){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+renderHome();
+</script>
+</body>
+</html>

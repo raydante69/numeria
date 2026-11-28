@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Numéria</string>
+    <string name="title_activity_main">Numéria</string>
+    <string name="package_name">com.raydante.numeria</string>
+    <string name="custom_url_scheme">com.raydante.numeria</string>
+</resources>

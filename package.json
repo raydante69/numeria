@@ -1,0 +1,20 @@
+{
+  "name": "numeria",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Numéria — jeu d'énigmes de maths et de logique",
+  "scripts": {
+    "icones": "capacitor-assets generate --ios --android --iconBackgroundColor \"#16152E\" --splashBackgroundColor \"#16152E\"",
+    "ios": "cap sync ios && cap open ios",
+    "android": "cap sync android && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3"
+  }
+}
