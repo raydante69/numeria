@@ -3,824 +3,291 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#16152E">
+<meta name="theme-color" content="#FAFBF7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Numéria">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <title>Numéria</title>
 <style>
-:root{--bg:#16152E;--card:#232147;--txt:#fff;--world:#2EC4B6;--star:#FFD23F;--bad:#FF5A5F;--good:#7BD389}
+/* Direction : un cahier d'école à petits carreaux. Encre bleue, stylo rouge du prof,
+   surligneur jaune, gommettes dorées. Rubik pour l'interface, Caveat pour l'écriture à la main. */
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(fonts/rubik-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(fonts/caveat-latin-600-normal.woff2) format('woff2')}
+:root{--paper:#FAFBF7;--line:#DCE6F5;--line2:#BDD0EE;--margin:#EE8A8A;--ink:#1D2B64;--ink2:#6470A0;--tile:#FFFFFF;--hi:#FFE45C;--good:#2FA572;--bad:#E0393E;--gold:#F2B705;--world:#1E9E8F;--grid:32px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{height:100%;background:var(--bg);color:var(--txt);font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none;transition:background .3s}
+html,body{height:100%;color:var(--ink);font-family:Rubik,system-ui,sans-serif;font-weight:500;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none}
+body{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 9px,var(--margin) 9px,var(--margin) 11px,transparent 11px),linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 100%,100% var(--grid),var(--grid) 100%,100% calc(var(--grid) / 4);transition:background-color .3s}
+.hand{font-family:Caveat,cursive;font-weight:600}
+.ic{width:1.2em;height:1.2em;flex:none;vertical-align:-.22em}
 #app{position:fixed;inset:0;display:flex;justify-content:center;padding:max(env(safe-area-inset-top),var(--safe-area-inset-top,0px)) env(safe-area-inset-right) max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)) env(safe-area-inset-left)}
-.screen{position:relative;width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;padding:10px 16px 16px;animation:in .25s ease}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.screen{position:relative;width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;padding:10px 16px 14px 20px}
+.screen.enter{animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .screen.shake{animation:shk .35s}
-@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-button,a.upd{font:inherit;color:inherit;border:0;background:var(--card);border-radius:16px;cursor:pointer;min-height:48px;transition:transform .08s;text-decoration:none}
-button:active,a.upd:active{transform:scale(.94)}
-.big{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--world);color:var(--bg);font-size:22px;font-weight:800;padding:14px 24px;width:100%;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
-.big small{font-size:13px;font-weight:700;opacity:.75}
-.sec{font-weight:700;padding:12px 16px}
-.icon{width:48px;height:48px;font-size:22px;display:grid;place-items:center;flex:none;position:relative}
-.chip{background:var(--card);padding:6px 11px;border-radius:99px;font-weight:800;font-size:14px;white-space:nowrap}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px}
-.ttl{text-align:center;font-weight:800;font-size:20px;line-height:1.15}
-.ttl small{display:block;font-size:12px;font-weight:600;opacity:.6;text-transform:uppercase;letter-spacing:1px}
-.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:20px}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+button,a.btn{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none;-webkit-appearance:none}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:14px;background:var(--world);color:#fff;font-weight:800;font-size:19px;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .07s,box-shadow .07s;width:100%}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn small{display:block;font-size:13px;font-weight:600;opacity:.9}
+.btn.col{flex-direction:column;gap:0}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;background:var(--tile);color:var(--ink);font-weight:700;font-size:16px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);transition:transform .07s,box-shadow .07s}
+.btn2:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn2[disabled],.btn[disabled]{opacity:.45}
+.round{width:46px;height:46px;border-radius:50%;padding:0;font-size:22px;flex:none;min-height:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;margin-bottom:4px}
+.ttl{text-align:center;line-height:1.15;flex:1}
+.ttl b{display:block;font-size:20px;font-weight:800}
+.ttl span{font-size:13px;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--tile);border:2px solid var(--ink);border-radius:99px;padding:4px 10px;font-weight:800;font-size:15px;white-space:nowrap}
+.chip .ic{width:17px;height:17px}
+.c-gold{color:var(--gold)}.c-fire{color:#F0642E}.c-good{color:var(--good)}.c-bad{color:var(--bad)}.c-world{color:var(--world)}.c-ink2{color:var(--ink2)}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 4px 20px 2px;margin:0 -4px 0 -2px}
+.note{font-family:Caveat,cursive;font-weight:600;font-size:21px;line-height:1.15;color:var(--bad)}
+.muted{color:var(--ink2);font-size:14px}
 /* accueil */
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:180px}
-.logo{display:grid;grid-template-columns:repeat(2,52px);gap:8px;margin-bottom:6px;transform:rotate(-6deg);animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:rotate(-6deg) translateY(-6px)}}
-.logo span{height:52px;border-radius:14px;background:#2EC4B6;color:#16152E;font-size:28px;font-weight:900;display:grid;place-items:center}
-.logo span.q{background:var(--star)}
-h1{font-size:44px;font-weight:900;letter-spacing:-1px}
-.tag{opacity:.7}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;text-align:left;border-radius:18px}
-.tile b{font-size:16px}.tile span{font-size:13px;opacity:.7}
-.tile.new{box-shadow:inset 0 0 0 2px var(--star)}
-.tile.done span{color:var(--good);opacity:1}
-.tile.lock{opacity:.55}
-a.upd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px;margin-top:10px;background:var(--good);color:#10241A;font-weight:800;text-align:center}
-a.upd small{font-weight:600;font-size:12px}
-/* mondes */
-.list{display:flex;flex-direction:column;gap:10px;padding-top:6px}
-.wcard{display:flex;align-items:center;gap:12px;padding:12px;text-align:left;border-left:6px solid var(--wc)}
-.wcard.locked{opacity:.55}
-.wnum{width:42px;height:42px;border-radius:50%;background:var(--wc);color:#16152E;display:grid;place-items:center;font-weight:900;font-size:18px;flex:none}
-.wcard.locked .wnum{background:var(--bg);color:var(--txt);font-size:16px}
-.winfo{flex:1;display:flex;flex-direction:column;gap:3px}
-.winfo b{font-size:17px}.winfo small{font-size:13px;opacity:.7}
-.bar2{height:6px;background:var(--bg);border-radius:9px;overflow:hidden;margin-top:3px}.bar2 i{display:block;height:100%;background:var(--wc)}
-.wst{font-size:13px;font-weight:800;white-space:nowrap}
+.top{display:flex;align-items:center;gap:6px}
+.top .sp{flex:1}
+.lvlchip{display:flex;align-items:center;gap:7px;background:var(--tile);border:2px solid var(--ink);border-radius:99px;padding:3px 10px 3px 3px;font-weight:800;font-size:13px}
+.lvlchip i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:15px}
+.xpb{width:40px;height:6px;border-radius:9px;background:var(--line2);overflow:hidden}.xpb u{display:block;height:100%;background:var(--world)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 0 10px}
+.mark{width:80px;height:80px;margin-bottom:6px}
+h1{font-size:46px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+.hero .hand{font-size:24px;color:var(--ink2);margin-top:2px}
+.adv{display:flex;flex-direction:column;gap:10px;background:var(--tile);border:2px solid var(--ink);border-radius:18px;padding:14px 14px 14px 22px;box-shadow:0 4px 0 var(--ink);position:relative;overflow:hidden}
+.adv::before{content:'';position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--world);border-right:2px solid var(--ink)}
+.adv .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.adv h2{font-size:21px;font-weight:800}
+.prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.prog u{display:block;height:100%;background:var(--world)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--tile);border:2px solid var(--ink);border-radius:16px;padding:11px 12px;box-shadow:0 3px 0 var(--ink);position:relative;min-height:84px}
+.mode:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.mode .ic{width:26px;height:26px;color:var(--mc,var(--ink))}
+.mode b{font-size:16px;font-weight:800;margin-top:2px}
+.mode span{font-size:13px;color:var(--ink2)}
+.mode.lock{opacity:.5;box-shadow:none;border-style:dashed}
+.mode .ping{position:absolute;top:9px;right:9px;width:12px;height:12px;border-radius:50%;background:var(--bad);border:2px solid var(--tile)}
+.upd{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--hi);color:#1D2B64;font-weight:800;text-decoration:none}
+.upd small{display:block;font-weight:500;font-size:12px}
+/* listes */
+.list{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.wcard{display:flex;align-items:center;gap:12px;text-align:left;background:var(--tile);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--ink)}
+.wcard.locked{opacity:.5;box-shadow:none;border-style:dashed}
+.wnum{width:44px;height:44px;border-radius:12px;background:var(--wc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none;border:2px solid var(--ink)}
+.wnum .ic{width:22px;height:22px}
+.wcard.locked .wnum{background:var(--paper);color:var(--ink)}
+.winfo{flex:1;display:flex;flex-direction:column;gap:2px}
+.winfo b{font-size:17px}.winfo small{font-size:13px;color:var(--ink2)}
+.bar2{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:var(--wc)}
+.wst{display:flex;align-items:center;gap:3px;font-size:14px;font-weight:800;white-space:nowrap}
+.wst .ic{color:var(--gold);width:16px;height:16px}
 /* carte d'un monde */
-.path{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 24px}
-.nw{display:flex;flex-direction:column;align-items:center}
-.node{width:64px;height:64px;border-radius:50%;background:var(--world);color:var(--bg);font-size:24px;font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.3)}
-.node.locked{background:var(--card);color:var(--txt);opacity:.55;font-size:20px;box-shadow:none}
-.node.cur{animation:pulse 1.4s infinite}
-.node.boss{width:80px;height:80px;font-size:34px}
-.node.chest{background:var(--star);font-size:34px;width:74px;height:74px}
-.node.chest.locked{background:var(--card)}
-@keyframes pulse{50%{box-shadow:0 5px 0 rgba(0,0,0,.3),0 0 0 10px color-mix(in srgb,var(--world) 35%,transparent)}}
-.nst{font-size:15px;color:var(--star);min-height:20px;letter-spacing:2px;font-weight:700}
-.nst .off{color:var(--txt);opacity:.2}
-.nst.t{font-size:12px;letter-spacing:0;color:var(--txt);opacity:.7}
-.soon{margin-top:18px;width:100%;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
-.soon span{font-size:13px;opacity:.75;text-align:right}
+.mapbox{flex:1;overflow-y:auto;position:relative;margin:0 -16px 0 -20px;padding:0 16px 0 20px}
+.path{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0 28px}
+.path svg.trail{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trail path{fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-dasharray:2 8;stroke-linecap:round;opacity:.6}
+.nw{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.node{width:62px;height:62px;border-radius:50%;background:var(--tile);color:var(--ink);font-size:23px;font-weight:800;border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center}
+.node.done{background:var(--world);color:#fff}
+.node.locked{background:var(--paper);border-style:dashed;box-shadow:none;color:var(--ink2)}
+.node.locked .ic{width:22px;height:22px}
+.node.cur{box-shadow:0 4px 0 var(--ink),0 0 0 8px var(--hi)}
+.node.boss{width:78px;height:78px}
+.node.boss .ic,.node.chest .ic{width:34px;height:34px}
+.nst{display:flex;gap:1px;min-height:22px;align-items:center;margin-top:3px;font-size:12px;color:var(--ink2)}
+.nst .ic{width:17px;height:17px;color:var(--gold)}
+.nst .ic.off{color:var(--line2)}
+.nst .ic.fast{color:var(--world)}
+.soon{margin-top:20px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--tile);border:2px dashed var(--ink);border-radius:16px;padding:14px}
+.soon span{font-size:13px;color:var(--ink2);text-align:right}
 /* niveau */
+.lvlhead{display:flex;align-items:center;justify-content:center;gap:12px;min-height:16px}
+.tries{display:flex;gap:5px;align-items:center}
+.tries i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--tile)}
+.tries i.used{background:var(--bad);border-color:var(--bad)}
+.stages{display:flex;gap:6px}.stages i{width:22px;height:7px;border-radius:9px;background:var(--line2)}.stages i.on{background:var(--world)}.stages i.done{background:var(--good)}
 .puzzle{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:0;overflow-y:auto;padding:6px 0}
 .puzzle>:first-child{margin-top:auto}.puzzle>:last-child{margin-bottom:auto}
-.q{text-align:center;font-size:17px;opacity:.9;max-width:340px;line-height:1.35}
+.q{text-align:center;font-size:17px;max-width:340px;line-height:1.35}
 .viz{width:100%;display:flex;justify-content:center}
-.cell{display:grid;place-items:center;aspect-ratio:1;background:var(--card);border-radius:12px;font-weight:800;font-size:clamp(16px,6vw,27px)}
-.cell.q{background:var(--star);color:#16152E}
-.cell.fog{background:linear-gradient(135deg,#5B6B85,#3D4A63);color:#DDE5F2}
-.cell.blank{background:transparent;box-shadow:inset 0 0 0 2px var(--card)}
+.cell{display:grid;place-items:center;aspect-ratio:1;background:var(--tile);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink);font-weight:800;font-size:clamp(16px,6vw,26px);line-height:1}
+.cell.q{background:var(--hi);color:#1D2B64}
+.cell.fog{color:transparent;background:repeating-linear-gradient(-55deg,var(--ink2) 0 2px,transparent 2px 6px),var(--tile)}
+.cell.blank{background:transparent;border-style:dashed;box-shadow:none}
 .cell.long{font-size:clamp(13px,4vw,19px)}
-.cell.sum{background:transparent;color:var(--world);font-size:clamp(14px,4.5vw,20px)}
+.cell.sum{background:transparent;border:0;box-shadow:none;font-family:Caveat,cursive;font-weight:600;color:var(--bad);font-size:clamp(21px,6.4vw,29px)}
+.cell.sum.fog{background:repeating-linear-gradient(-55deg,var(--ink2) 0 2px,transparent 2px 6px);opacity:.5;border-radius:8px}
 .seq{display:grid;gap:6px;width:100%;max-width:420px}
-.seq.many{gap:4px}.seq.many .cell{font-size:clamp(14px,4.6vw,22px);border-radius:9px}
+.seq.many{gap:4px}.seq.many .cell{font-size:clamp(14px,4.6vw,21px);border-radius:8px}
 .seqcol{display:flex;flex-direction:column;gap:6px;align-items:center}
-.seqcol .cell{aspect-ratio:auto;height:40px;padding:0 18px;min-width:110px;font-size:22px}
+.seqcol .cell{aspect-ratio:auto;height:38px;padding:0 18px;min-width:112px;font-size:21px}
 .rows{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;align-items:center;gap:8px}
-.row .cell{width:58px}
-.op{font-size:22px;font-weight:800;opacity:.75;width:22px;text-align:center}
+.row .cell{width:56px}
+.op{font-size:24px;font-weight:800;width:22px;text-align:center;color:var(--ink2)}
 .pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
 .prow{display:flex;gap:6px}
-.prow .cell{width:64px;height:50px;aspect-ratio:auto}
+.prow .cell{width:62px;height:48px;aspect-ratio:auto}
 .circles{display:flex;gap:4px;width:100%;justify-content:center}
-.circ{width:32%;max-width:130px;overflow:visible}
-.ring{fill:var(--card);stroke:var(--world);stroke-width:3}
-.ctr{fill:var(--txt);font-size:24px;font-weight:900;text-anchor:middle;dominant-baseline:central}
-.dot{fill:var(--world)}.dot.q{fill:var(--star)}.dot.fog{fill:#5B6B85}
-.dn{fill:#16152E;font-size:13px;font-weight:900;text-anchor:middle;dominant-baseline:central}
-.eqs{display:flex;flex-direction:column;gap:8px;align-items:center}
-.eq{display:flex;align-items:center;gap:2px;font-size:26px;font-weight:800;background:var(--card);padding:6px 16px;border-radius:14px;min-height:46px}
-.eq:last-child{box-shadow:inset 0 0 0 2px var(--star)}
+.circ{width:32%;max-width:128px;overflow:visible}
+.ring{fill:var(--tile);stroke:var(--ink);stroke-width:2.5}
+.ctr{fill:var(--ink);font-size:23px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.dot{fill:var(--world);stroke:var(--ink);stroke-width:2}.dot.q{fill:var(--hi)}.dot.fog{fill:var(--ink2)}
+.dn{fill:#fff;font-size:12.5px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.dn.q{fill:#1D2B64}
+.eqs{display:flex;flex-direction:column;gap:6px;align-items:center}
+.eq{display:flex;align-items:center;font-size:27px;font-weight:800;padding:3px 14px;min-height:44px;border-radius:6px}
+.eq.ask{background:linear-gradient(transparent 16%,var(--hi) 16%,var(--hi) 90%,transparent 90%)}
 .sym{font-size:28px}
-.opx{font-style:normal;opacity:.7;margin:0 5px}
-.eq .cell{width:40px;height:36px;aspect-ratio:auto;font-size:22px}
-.grid{display:grid;gap:6px;width:100%;max-width:calc(var(--cols) * 64px)}
-.grid .cell{font-size:clamp(16px,5.5vw,25px)}
-.grid.box .cell.tint{background:color-mix(in srgb,var(--world) 22%,var(--card))}.grid.box .cell.tint.q{background:var(--star)}.grid.box .cell.tint.blank{background:color-mix(in srgb,var(--world) 12%,transparent)}
-.signs{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;font-size:34px;font-weight:900}
-.slot{width:46px;height:50px;border-radius:12px;background:var(--star);color:#16152E;display:grid;place-items:center;font-size:30px}
-.slot.on{background:var(--world)}
-.signs.long{font-size:28px;gap:4px}.signs.long .slot{width:38px;height:44px;font-size:25px}
-.shape{width:100%;display:flex;justify-content:center}.shape svg{width:100%;max-width:300px;max-height:34vh;overflow:visible}
-.shp{fill:var(--card);stroke:var(--world);stroke-width:2.5;stroke-linejoin:round}
-.ln{stroke:var(--world);stroke-width:2}
-.lbl{fill:var(--txt);font-size:13px;font-weight:800;text-anchor:middle;dominant-baseline:central}
-.lbl.q{fill:var(--star);font-size:24px}
-.timer{height:8px;background:var(--card);border-radius:9px;overflow:hidden;margin:2px 0 4px}
+.opx{font-style:normal;color:var(--ink2);margin:0 6px}
+.eq .cell{width:40px;height:36px;aspect-ratio:auto;font-size:21px}
+.grid{display:grid;gap:6px;width:100%;max-width:calc(var(--cols) * 62px)}
+.grid .cell{font-size:clamp(16px,5.5vw,24px)}
+.grid.box .cell.tint{background:color-mix(in srgb,var(--world) 18%,var(--tile))}.grid.box .cell.tint.q{background:var(--hi)}.grid.box .cell.blank.tint{background:color-mix(in srgb,var(--world) 10%,transparent)}
+.signs{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;font-size:34px;font-weight:800}
+.signs.long{font-size:28px;gap:4px}
+.slot{width:44px;height:50px;border-radius:10px;background:var(--hi);color:#1D2B64;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;font-size:28px}
+.signs.long .slot{width:36px;height:44px;font-size:24px}
+.slot.on{background:var(--tile);color:var(--ink)}
+.shape{width:100%;display:flex;justify-content:center}.shape svg{width:100%;max-width:290px;max-height:32vh;overflow:visible}
+.shp{fill:var(--tile);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.ln{stroke:var(--ink);stroke-width:2}
+.lbl{fill:var(--ink);font-size:13px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.lbl.q{fill:var(--bad);font-family:Caveat,cursive;font-size:30px}
+.timer{height:12px;background:var(--tile);border:2px solid var(--ink);border-radius:9px;overflow:hidden;margin:2px 0 4px}
 .timer i{display:block;height:100%;width:100%;background:var(--world);transition:width .1s linear}
 .timer i.low{background:var(--bad)}
-.hint em{position:absolute;top:2px;right:2px;background:var(--star);color:#16152E;font-style:normal;font-size:11px;font-weight:900;border-radius:9px;padding:1px 5px}
-.hint.used{opacity:.4}
-.lives{font-size:18px;min-width:48px;text-align:right}
-.hintbox{background:var(--card);border-left:4px solid var(--star);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.35;max-width:340px;display:flex;flex-direction:column;gap:10px}
-.hintbox .row2 button{background:var(--bg)}
-.answer{margin:6px auto 10px;min-width:150px;height:62px;padding:0 20px;border-radius:18px;background:var(--card);border:3px solid var(--world);display:grid;place-items:center;font-size:34px;font-weight:900;letter-spacing:2px;transition:transform .1s}
-.answer.empty{color:rgba(255,255,255,.35)}
-.answer.pop{transform:scale(1.06)}
-.answer.bad{border-color:var(--bad);color:var(--bad);animation:shk .4s}
-.answer.ok{border-color:var(--good);color:var(--good)}
+.helpbox{background:var(--tile);border:2px solid var(--ink);border-radius:14px;padding:12px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:8px;box-shadow:0 3px 0 var(--ink)}
+.helpbox .note{color:var(--ink);font-size:22px}
+.helpbox .btn2{justify-content:space-between}
+.answer{position:relative;margin:6px auto 10px;min-width:150px;height:60px;padding:0 20px;border-radius:14px;background:var(--tile);border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;font-size:32px;font-weight:800;letter-spacing:2px}
+.answer.empty{color:var(--line2)}
+.answer.ok{background:color-mix(in srgb,var(--good) 20%,var(--tile));border-color:var(--good)}
+.answer svg.pen{position:absolute;left:-16px;top:-10px;width:calc(100% + 32px);height:calc(100% + 20px);pointer-events:none;overflow:visible}
+.pen ellipse{fill:none;stroke:var(--bad);stroke-width:3;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw .45s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pad button{height:56px;font-size:26px;font-weight:800}
-.pad.signs button{height:72px;font-size:32px}
-.pad .ok{background:var(--world);color:var(--bg)}
+.key{height:54px;border-radius:12px;background:var(--tile);color:var(--ink);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-size:25px;font-weight:800;display:grid;place-items:center;transition:transform .06s,box-shadow .06s}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.key .ic{width:26px;height:26px}
+.key.ok{background:var(--world);color:#fff}
+.pad.signs .key{height:68px;font-size:32px}
+/* styles de tuiles (boutique) */
+body[data-tile=gommette] .cell:not(.sum):not(.blank),body[data-tile=gommette] .key:not(.wide):not(.wide3),body[data-tile=gommette] .node{border-radius:50%}
+body[data-tile=gommette] .seqcol .cell,body[data-tile=gommette] .prow .cell,body[data-tile=gommette] .eq .cell{border-radius:99px}
+body[data-tile=craie] .cell:not(.sum):not(.q),body[data-tile=craie] .key{border-style:dashed;box-shadow:none;background:transparent}
+body[data-tile=bonbon] .cell:not(.sum):not(.blank):not(.q):not(.fog),body[data-tile=bonbon] .key:not(.ok){background:linear-gradient(160deg,color-mix(in srgb,var(--world) 32%,var(--tile)),var(--tile))}
+body[data-tile=neon] .cell:not(.sum),body[data-tile=neon] .key{box-shadow:0 0 0 2px var(--world),0 0 14px color-mix(in srgb,var(--world) 60%,transparent);border-color:var(--world)}
 /* fenêtres */
-.overlay{position:absolute;inset:0;background:rgba(8,8,20,.8);display:flex;align-items:center;justify-content:center;padding:20px;animation:in .2s;z-index:10}
-.win{background:var(--card);border-radius:24px;padding:22px 18px;width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow-y:auto}
-.win h2{font-size:28px;font-weight:900}
-.stars{font-size:52px;display:flex;justify-content:center;gap:6px;line-height:1}
-.st{color:var(--txt);opacity:.15}
-.st.on{color:var(--star);opacity:0;animation:pop .4s forwards}
-@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(-30deg)}70%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
-.exp{font-size:16px;line-height:1.4}
-.tip{font-size:14px;opacity:.75;line-height:1.35}
-.rew{display:flex;flex-direction:column;gap:6px}
-.rew span{background:var(--bg);border-radius:12px;padding:8px;font-weight:800;animation:pop .4s backwards}
-.combo{font-size:20px;font-weight:900;color:#FF8C42;animation:pop .4s .3s backwards}
-.row2{display:flex;gap:8px}.row2 button{flex:1}
-.win .sec{background:var(--bg)}
-.gift{font-size:96px;background:none;min-height:130px}
+.overlay{position:absolute;inset:0;background:color-mix(in srgb,#1D2B64 55%,transparent);display:flex;align-items:center;justify-content:center;padding:18px;animation:in .18s;z-index:10}
+.sheet{position:relative;background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 8px;border:2.5px solid var(--ink);border-radius:20px;padding:20px 16px 16px;width:100%;max-width:370px;text-align:center;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow-y:auto;box-shadow:0 6px 0 var(--ink)}
+.sheet h2{font-size:25px;font-weight:800;line-height:1.1}
+.sheet p{line-height:1.35}
+.stamp{align-self:center;font-family:Caveat,cursive;font-weight:600;font-size:40px;line-height:1.1;color:var(--bad);border:3px solid var(--bad);border-radius:14px;padding:0 16px;transform:rotate(-7deg);animation:stamp .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:rotate(-7deg) scale(2.2);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:1}}
+.stickers{display:flex;justify-content:center;gap:6px}
+.stickers .ic{width:50px;height:50px;color:var(--line2)}
+.stickers .ic.on{color:var(--gold);filter:drop-shadow(0 2px 0 var(--ink));animation:pop .4s backwards}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(-40deg)}70%{opacity:1;transform:scale(1.2)}100%{transform:scale(1)}}
+.corr{background:var(--tile);border:2px solid var(--ink);border-radius:12px;padding:8px 12px;text-align:left}
+.gains{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.gains .chip{animation:pop .4s backwards}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+.combo{font-weight:800;color:#F0642E;display:flex;align-items:center;justify-content:center;gap:4px}
+.big{font-size:64px;font-weight:800;color:var(--world);line-height:1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:2px solid var(--ink);border-radius:10px;background:var(--tile);font-size:12px;font-weight:800}
+.cal div .ic{width:18px;height:18px}
+.cal .past{opacity:.45}.cal .today{background:var(--hi);color:#1D2B64;transform:scale(1.08)}
+.gift{align-self:center;width:120px;height:120px;color:var(--world)}
+.gift svg{width:100%;height:100%}
 .gift.opening{animation:gift .8s}
-@keyframes gift{15%,45%,75%{transform:rotate(-12deg) scale(1.1)}30%,60%,90%{transform:rotate(12deg) scale(1.15)}}
-.score{font-size:64px;font-weight:900;color:var(--world)}
-/* badges, réglages */
-.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:6px}
-.badge{background:var(--card);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
-.badge i{font-style:normal;font-size:34px}.badge b{font-size:14px}.badge small{font-size:12px;opacity:.65}
-.badge.off{opacity:.35}.badge.off i{filter:grayscale(1)}
-.set{display:flex;flex-direction:column;gap:10px;padding-top:6px}
-.set h3{font-size:14px;opacity:.6;text-transform:uppercase;letter-spacing:1px;margin-top:10px}
-.sw{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:700}
-.sw span{background:var(--bg);padding:4px 12px;border-radius:99px;font-size:14px}
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.th{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;font-size:13px;font-weight:700}
-.th i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.3)}
-.th.on{box-shadow:inset 0 0 0 2px var(--world)}
-.th.lock{opacity:.45}
-.danger{color:var(--bad)}
-.ver{text-align:center;font-size:12px;opacity:.5;margin-top:10px}
+@keyframes gift{15%,45%,75%{transform:rotate(-10deg) scale(1.08)}30%,60%,90%{transform:rotate(10deg) scale(1.12)}}
+.rew{display:flex;flex-direction:column;gap:6px}
+.rew span{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--tile);border:2px solid var(--ink);border-radius:12px;padding:8px;font-weight:800;animation:pop .4s backwards}
+.imgcard{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--tile);border:2px solid var(--ink);border-radius:14px;padding:12px;transform:rotate(-2deg);box-shadow:0 3px 0 var(--ink)}
+.imgcard .emb{width:84px;height:84px;color:var(--wc,var(--world))}
+.imgcard b{font-size:16px}
+.imgcard p{font-size:13.5px;line-height:1.35}
+/* équation mystère */
+.board{display:flex;flex-direction:column;gap:5px;width:100%;max-width:350px;margin:0 auto}
+.brow{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.brow.shake{animation:shk .35s}
+.bt{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--line2);border-radius:8px;background:var(--tile);font-weight:800;font-size:clamp(16px,5vw,22px)}
+.bt.full{border-color:var(--ink)}
+.bt.g,.bt.y,.bt.x{color:#fff;border-color:var(--ink);animation:flip .45s backwards}
+.bt.g{background:var(--good)}.bt.y{background:#E5A800}.bt.x{background:var(--ink2)}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+.kb{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.kb div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.kb .key{height:46px;font-size:21px}
+.kb .key.g{background:var(--good);color:#fff}.kb .key.y{background:#E5A800;color:#fff}.kb .key.x{background:var(--ink2);color:#fff;opacity:.75}
+.kb .wide{grid-column:span 2}.kb .wide3{grid-column:span 3}
+.legend{display:flex;justify-content:center;gap:12px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1.5px solid var(--ink)}
+/* mots croisés */
+.xg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%;max-width:330px;margin:0 auto}
+.xc{aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:clamp(17px,5.5vw,24px)}
+.xc.n{background:var(--tile);border:2px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink)}
+.xc.h{background:transparent;border:2px dashed var(--ink);border-radius:10px;color:var(--world)}
+.xc.h.sel{background:var(--hi);border-style:solid;color:#1D2B64}
+.xc.h.err{border-color:var(--bad);color:var(--bad);border-style:solid;animation:shk .35s}
+.xc.op,.xc.eq{color:var(--ink2);font-size:22px}
+.lvcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* boutique, collection, quêtes */
+.tabs{display:flex;gap:6px;margin:2px 0 10px}
+.tabs button{flex:1;padding:8px;border:2px solid var(--ink);border-radius:10px;background:var(--tile);font-weight:700}
+.tabs .on{background:var(--ink);color:var(--paper)}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--tile);border:2px solid var(--ink);border-radius:14px;padding:10px;box-shadow:0 3px 0 var(--ink);text-align:center}
+.item .swatch{width:100%;height:54px;border-radius:9px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:22px}
+.item b{font-size:15px}.item small{font-size:12px;color:var(--ink2)}
+.item.on{box-shadow:0 3px 0 var(--ink),0 0 0 4px var(--hi)}
+.coll{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coll .imgcard{transform:none}
+.coll .imgcard.off{opacity:.45}
+.coll .imgcard.off .emb{color:var(--line2)}
+.badges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bdg{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:8px 2px}
+.bdg i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);background:var(--bc);color:#fff;box-shadow:0 3px 0 var(--ink)}
+.bdg i .ic{width:26px;height:26px}
+.bdg b{font-size:13px}.bdg small{font-size:11px;color:var(--ink2)}
+.bdg.off{opacity:.4}.bdg.off i{background:var(--paper);color:var(--ink2);border-style:dashed;box-shadow:none}
+.quest{display:flex;align-items:center;gap:10px;background:var(--tile);border:2px solid var(--ink);border-radius:14px;padding:10px 12px;text-align:left}
+.quest .t{flex:1;display:flex;flex-direction:column;gap:5px}
+.quest .t b{font-size:15px}
+.quest.done{background:color-mix(in srgb,var(--good) 14%,var(--tile))}
+.quest .btn2{min-height:40px;padding:6px 10px}
+.set{display:flex;flex-direction:column;gap:10px}
+.set .btn2{justify-content:space-between}
+.set h3{font-size:15px;color:var(--ink2);margin-top:8px;font-weight:700}
+.vol{display:flex;align-items:center;gap:10px;background:var(--tile);border:2px solid var(--ink);border-radius:12px;padding:6px 12px}
+input[type=range]{flex:1;accent-color:var(--world);height:32px}
+.ver{text-align:center;font-size:12px;color:var(--ink2);margin-top:10px}
 /* effets */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
-.cf{position:absolute;top:52%;width:8px;height:12px;border-radius:2px;animation:cf 1.5s cubic-bezier(.2,.6,.4,1) forwards}
-@keyframes cf{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(calc(var(--dx)*.6),var(--dy)) rotate(calc(var(--r)*.5))}100%{transform:translate(var(--dx),60vh) rotate(var(--r));opacity:0}}
-#toast{position:fixed;left:50%;top:calc(max(env(safe-area-inset-top),var(--safe-area-inset-top,0px)) + 10px);transform:translate(-50%,-16px);opacity:0;visibility:hidden;pointer-events:none;background:#fff;color:#16152E;font-weight:800;padding:10px 16px;border-radius:14px;z-index:60;transition:transform .25s,opacity .25s,visibility 0s .25s;max-width:90vw;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.3);font-size:15px}
-#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .25s,opacity .25s}
-@media (max-height:700px){.grid{max-width:calc(var(--cols) * 48px)}.pad{gap:6px}.shape svg{max-height:28vh}.eq .cell{height:30px}.screen{padding-bottom:10px}.seqcol .cell{height:32px;font-size:18px}.eqs{gap:6px}.q{font-size:15px}.pad button{height:46px}.pad.signs button{height:58px}.answer{height:50px;font-size:28px;margin:4px auto 6px}.row .cell{width:48px}.prow .cell{height:44px}.puzzle{gap:10px}.eq{font-size:22px;min-height:40px;padding:4px 12px}.hero{min-height:120px}.logo{grid-template-columns:repeat(2,42px)}.logo span{height:42px;font-size:22px}h1{font-size:36px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.cf{position:absolute;top:50%;width:9px;height:9px;border-radius:2px;animation:cf 1.5s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(calc(var(--dx) * .6),var(--dy)) rotate(calc(var(--r) * .5))}100%{transform:translate(var(--dx),60vh) rotate(var(--r));opacity:0}}
+#toast{position:fixed;left:50%;top:calc(max(env(safe-area-inset-top),var(--safe-area-inset-top,0px)) + 10px);transform:translate(-50%,-14px) rotate(-1.5deg);opacity:0;visibility:hidden;pointer-events:none;background:#FFE45C;color:#1D2B64;border:2px solid #1D2B64;font-weight:700;padding:9px 14px;border-radius:6px;z-index:60;transition:transform .25s,opacity .25s,visibility 0s .25s;max-width:88vw;text-align:center;box-shadow:0 4px 0 #1D2B64;font-size:15px;display:flex;align-items:center;gap:6px}
+#toast.on{transform:translate(-50%,0) rotate(-1.5deg);opacity:1;visibility:visible;transition:transform .25s,opacity .25s}
+#toast .ic{width:18px;height:18px}
+@media (max-height:700px){.hero{padding:6px 0 4px}.mark{width:58px;height:58px}h1{font-size:36px}.grid{max-width:calc(var(--cols) * 48px)}.key{height:46px}.pad.signs .key{height:56px}.answer{height:50px;font-size:27px;margin:4px auto 8px}.row .cell{width:46px}.prow .cell{height:42px}.puzzle{gap:9px}.eq{font-size:22px;min-height:36px}.q{font-size:15px}.shape svg{max-height:26vh}.seqcol .cell{height:30px;font-size:17px}.mode{min-height:72px;padding:9px 10px}.kb .key{height:40px}.bt{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="fx"></div>
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 <script src="levels.js"></script>
-<script>
-{
-/* ======================= RÉGLAGES DU JEU ======================= */
-const CONFIG = {
-  starKey: 18,          // étoiles à avoir par monde pour ouvrir le suivant (18 × numéro du monde)
-  startHints: 3,        // indices au départ
-  comboReward: 5,       // tous les 5 niveaux parfaits d'affilée : +1 indice
-  dailyReward: 1,       // indices gagnés avec le défi du jour
-  chestHints: 3,        // indices dans un coffre
-  infLives: 3,          // vies en mode infini
-  infTime: [35, 15],    // temps en mode infini : au début, minimum
-  maxDigits: 6,
-  storageKey: 'numeria_v1',
-  repo: 'raydante69/numeria',
-  apk: 'https://github.com/raydante69/numeria/releases/latest/download/numeria.apk',
-  symColors: { '▲': '#2EC4B6', '●': '#FF8C42', '■': '#A78BFA', '★': '#FFD23F', '◆': '#FF5A8A' },
-  themes: [
-    { n: 'Nuit', bg: '#16152E', card: '#232147' },
-    { n: 'Océan', bg: '#0B2230', card: '#12364A', w: 2 },
-    { n: 'Forêt', bg: '#10241A', card: '#1A3A2A', w: 4 },
-    { n: 'Prune', bg: '#241327', card: '#3A1F3F', w: 6 },
-    { n: 'Charbon', bg: '#141414', card: '#262626', w: 8 },
-    { n: 'Or', bg: '#221B0C', card: '#3A2F17', w: 10 }
-  ],
-  badges: [
-    { id: 'b1', e: '🐣', n: 'Premier pas', d: 'Finir le niveau 1' },
-    { id: 'p3', e: '⭐', n: 'Parfait', d: '3 étoiles à un niveau' },
-    { id: 'c5', e: '🔥', n: 'En feu', d: 'Combo ×5' },
-    { id: 'c10', e: '☄️', n: 'Inarrêtable', d: 'Combo ×10' },
-    { id: 'd1', e: '🎯', n: 'Défi relevé', d: 'Réussir un défi du jour' },
-    { id: 's3', e: '📅', n: 'Habitué', d: 'Série de 3 jours' },
-    { id: 's7', e: '🗓️', n: 'Une semaine', d: 'Série de 7 jours' },
-    { id: 's30', e: '🏆', n: 'Un mois !', d: 'Série de 30 jours' },
-    { id: 'w1', e: '🧭', n: 'Explorateur', d: 'Finir le monde 1' },
-    { id: 'w5', e: '🚀', n: 'À mi-chemin', d: 'Finir le monde 5' },
-    { id: 'w10', e: '👑', n: 'Maître de Numéria', d: 'Finir le monde 10' },
-    { id: 'i10', e: '♾️', n: 'Endurant', d: '10 points en mode infini' },
-    { id: 'i25', e: '🌌', n: 'Infini', d: '25 points en mode infini' },
-    { id: 'st100', e: '💯', n: 'Collectionneur', d: '100 étoiles' },
-    { id: 'st300', e: '🌟', n: 'Perfection', d: 'Les 300 étoiles' }
-  ]
-};
-
-/* ======================= DONNÉES ======================= */
-const N = window.NUMERIA, W = N.WORLDS, FOG = N.FOG;
-const LV = [];
-W.forEach((w, wi) => w.levels.forEach((L, k) => LV.push(Object.assign({ w: wi, k, i: LV.length }, L))));
-const $ = s => document.querySelector(s);
-const app = $('#app');
-
-function fresh() { return { v: 2, best: [], sound: true, vibe: true, hints: CONFIG.startHints, streak: { n: 0, last: '', freeze: 0 }, daily: { last: '', stars: 0, count: 0 }, combo: 0, bestCombo: 0, chests: [], badges: [], inf: 0, theme: 0, intro: false }; }
-function load() {
-  let s = null; try { s = JSON.parse(localStorage.getItem(CONFIG.storageKey)); } catch (e) {}
-  const f = fresh(); if (!s || typeof s !== 'object') return f;
-  if (!s.v && Array.isArray(s.best) && s.best.some(Boolean)) f.intro = true; // ancien joueur
-  return Object.assign(f, s, { v: 2 });
-}
-function persist() { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(save)); } catch (e) {} }
-let save = load();
-const best = i => save.best[i] || 0;
-const totalStars = () => LV.reduce((s, L) => s + best(L.i), 0);
-const worldStars = w => LV.filter(L => L.w === w).reduce((s, L) => s + best(L.i), 0);
-const worldDone = w => best(w * 10 + 9) > 0;
-const worldOpen = w => w === 0 || (worldDone(w - 1) && totalStars() >= CONFIG.starKey * w);
-const levelOpen = i => worldOpen(LV[i].w) && (LV[i].k === 0 || best(i - 1) > 0);
-const lockText = w => !worldDone(w - 1) ? `Finis le monde ${w}` : `Il faut ${CONFIG.starKey * w} ⭐ (tu en as ${totalStars()})`;
-const dayStr = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
-const dateFR = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-
-/* ======================= TÉLÉPHONE (Capacitor) ======================= */
-const Cap = window.Capacitor;
-const native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
-const plug = name => { try { return native ? (Cap.registerPlugin ? Cap.registerPlugin(name) : Cap.Plugins[name]) : null; } catch (e) { return null; } };
-const Haptics = plug('Haptics'), Share = plug('Share'), AppP = plug('App');
-const quiet = p => { if (p && p.catch) p.catch(() => {}); };
-function buzz(kind) {
-  if (!save.vibe) return;
-  try {
-    if (Haptics) { quiet(kind === 'bad' ? Haptics.vibrate({ duration: 120 }) : Haptics.impact({ style: kind === 'big' ? 'HEAVY' : kind === 'mid' ? 'MEDIUM' : 'LIGHT' })); return; }
-    if (navigator.vibrate) navigator.vibrate(kind === 'bad' ? 120 : kind === 'big' ? 60 : kind === 'mid' ? 30 : 12);
-  } catch (e) {}
-}
-
-/* ======================= SONS (faits en code) ======================= */
-// Sons doux façon « petite cloche » : [fréquence, départ, durée, volume, glissé vers]
-let actx, master;
-const NOTES = {
-  good: [[659, 0, .45, .09], [988, .09, .6, .08]],
-  star: [[1319, 0, .5, .05]],
-  bad: [[262, 0, .22, .07, 196]],
-  tick: [[880, 0, .08, .025]],
-  combo: [[523, 0, .35, .06], [659, .08, .35, .06], [784, .16, .35, .06], [1047, .24, .6, .06]],
-  chest: [[523, 0, .4, .06], [659, .1, .4, .06], [784, .2, .4, .06], [1047, .32, .9, .07], [1319, .32, .9, .04]],
-  lose: [[440, 0, .35, .05], [349, .16, .55, .05]]
-};
-function sfx(kind) {
-  if (!save.sound || !NOTES[kind]) return;
-  try {
-    if (!actx) {
-      actx = new (window.AudioContext || window.webkitAudioContext)();
-      const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
-      master = actx.createGain(); master.gain.value = .9; master.connect(lp).connect(actx.destination);
-    }
-    if (actx.state === 'suspended') actx.resume();
-    NOTES[kind].forEach(([f, t, d, vol, glide]) => {
-      const s = actx.currentTime + t, g = actx.createGain(), g2 = actx.createGain();
-      const o = actx.createOscillator(), o2 = actx.createOscillator();
-      o.type = o2.type = 'sine';
-      o.frequency.setValueAtTime(f, s); if (glide) o.frequency.exponentialRampToValueAtTime(glide, s + d);
-      o2.frequency.setValueAtTime(f * 2, s); g2.gain.value = .2;
-      g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(vol, s + .006); g.gain.exponentialRampToValueAtTime(.0001, s + d);
-      o.connect(g); o2.connect(g2).connect(g); g.connect(master);
-      o.start(s); o2.start(s); o.stop(s + d + .05); o2.stop(s + d + .05);
-    });
-  } catch (e) {}
-}
-
-/* ======================= EFFETS ======================= */
-function confetti(n = 40) {
-  const fx = $('#fx'); const cols = [getComputedStyle(document.documentElement).getPropertyValue('--world'), '#FFD23F', '#FFFFFF', '#FF8C42', '#A78BFA', '#FF5A8A'];
-  for (let i = 0; i < n; i++) {
-    const d = document.createElement('i'); d.className = 'cf';
-    d.style.left = (50 + (Math.random() - .5) * 16) + '%';
-    d.style.background = cols[i % cols.length];
-    d.style.setProperty('--dx', ((Math.random() - .5) * 520) + 'px');
-    d.style.setProperty('--dy', (-180 - Math.random() * 320) + 'px');
-    d.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
-    d.style.animationDelay = (Math.random() * .12) + 's';
-    fx.appendChild(d); setTimeout(() => d.remove(), 1800);
-  }
-}
-function shake() { const s = $('.screen'); if (!s) return; s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); }
-const tq = []; let tBusy = false;
-function toast(m) { tq.push(m); if (!tBusy) nextToast(); }
-function nextToast() {
-  const m = tq.shift(); if (!m) { tBusy = false; return; }
-  tBusy = true; const el = $('#toast'); el.textContent = m; el.classList.add('on');
-  setTimeout(() => { el.classList.remove('on'); setTimeout(nextToast, 350); }, 1800);
-}
-
-/* ======================= COULEURS ======================= */
-function applyTheme() {
-  const t = CONFIG.themes[save.theme] || CONFIG.themes[0];
-  const r = document.documentElement.style; r.setProperty('--bg', t.bg); r.setProperty('--card', t.card);
-  const m = $('meta[name=theme-color]'); if (m) m.content = t.bg;
-}
-const setColor = c => document.documentElement.style.setProperty('--world', c);
-const themeOpen = t => !t.w || save.chests.includes(t.w - 1);
-
-/* ======================= BADGES, SÉRIE ======================= */
-function award(id) {
-  if (save.badges.includes(id)) return;
-  const b = CONFIG.badges.find(x => x.id === id); if (!b) return;
-  save.badges.push(id); persist(); toast(`${b.e} Nouveau badge : ${b.n}`); sfx('star');
-}
-function checkBadges() {
-  if (best(0)) award('b1');
-  if (save.best.some(s => s === 3)) award('p3');
-  if (save.combo >= 5) award('c5');
-  if (save.combo >= 10) award('c10');
-  const t = totalStars(); if (t >= 100) award('st100'); if (t >= 300) award('st300');
-}
-function touchStreak() {
-  const t = dayStr(), s = save.streak;
-  if (s.last === t) return;
-  const gap = s.last ? dayDiff(s.last, t) : 99;
-  if (gap === 1) s.n++;
-  else if (gap === 2 && s.freeze > 0) { s.freeze--; s.n++; toast('❄️ Gel utilisé : ta série continue !'); }
-  else s.n = 1;
-  s.last = t;
-  if (s.n % 7 === 0 && s.freeze < 2) { s.freeze++; toast('❄️ +1 gel de série (protège 1 jour raté)'); }
-  if (s.n >= 3) award('s3'); if (s.n >= 7) award('s7'); if (s.n >= 30) award('s30');
-}
-function streakNow() { const s = save.streak; if (!s.last) return 0; const g = dayDiff(s.last, dayStr()); return g <= 1 || (g === 2 && s.freeze > 0) ? s.n : 0; }
-
-/* ======================= ÉCRANS ======================= */
-let screen = 'home', cur = null, inf = null, timer = null, curWorld = 0;
-function show(name, html) { stopTimer(); screen = name; app.innerHTML = html; }
-const starsTxt = n => [1, 2, 3].map(k => k <= n ? '★' : '<span class="off">★</span>').join('');
-function nextLevel() { const i = LV.findIndex(L => !best(L.i)); return i; }
-
-function renderHome() {
-  cur = null; inf = null;
-  const ni = nextLevel();
-  const nl = ni < 0 ? null : LV[ni];
-  setColor(nl ? W[nl.w].color : '#FFC857');
-  const sub = !nl ? 'Tout est fini ! 👑' : levelOpen(ni) ? `Monde ${nl.w + 1} · ${nl.boss ? 'Boss' : 'Niveau ' + (nl.k + 1)}` : 'Gagne plus d\'étoiles ⭐';
-  const dailyDone = save.daily.last === dayStr();
-  const infOpen = worldDone(2);
-  show('home', `<div class="screen">
-    <div class="topbar"><div class="chips"><span class="chip">🔥 ${streakNow()}</span><span class="chip">⭐ ${totalStars()}</span><span class="chip">💡 ${save.hints}</span></div>
-      <button class="icon" data-act="settings" aria-label="Réglages">⚙️</button></div>
-    <div id="update"></div>
-    <div class="hero">
-      <div class="logo"><span>1</span><span>2</span><span>3</span><span class="q">?</span></div>
-      <h1>Numéria</h1><p class="tag">Énigmes de maths et de logique</p>
-    </div>
-    <button class="big" data-act="continue">Jouer<small>${sub}</small></button>
-    <div class="menu">
-      <button class="tile ${dailyDone ? 'done' : 'new'}" data-act="daily"><b>🎯 Défi du jour</b><span>${dailyDone ? 'Fait ✅ · à demain' : `+${CONFIG.dailyReward} 💡 à gagner`}</span></button>
-      <button class="tile ${infOpen ? '' : 'lock'}" data-act="${infOpen ? 'inf' : 'inf-lock'}"><b>♾️ Infini</b><span>${infOpen ? 'Record : ' + save.inf : '🔒 Finis le monde 3'}</span></button>
-      <button class="tile" data-act="worlds"><b>🗺️ Mondes</b><span>${W.filter((_, w) => worldDone(w)).length} / 10 finis</span></button>
-      <button class="tile" data-act="badges"><b>🏅 Badges</b><span>${save.badges.length} / ${CONFIG.badges.length}</span></button>
-    </div></div>`);
-  checkUpdate();
-  if (!save.intro) showIntro();
-}
-
-function renderWorlds() {
-  setColor(W[Math.max(0, W.findIndex((_, w) => !worldDone(w)))]?.color || '#FFC857');
-  show('worlds', `<div class="screen">
-    <header class="bar"><button class="icon" data-act="home" aria-label="Retour">‹</button><div class="ttl">Mondes</div><span class="chip">⭐ ${totalStars()}</span></header>
-    <div class="scroll"><div class="list">${W.map((w, wi) => {
-      const open = worldOpen(wi), st = worldStars(wi);
-      return `<button class="wcard ${open ? '' : 'locked'}" style="--wc:${w.color}" data-act="${open ? 'map' : 'world-lock'}" data-w="${wi}">
-        <span class="wnum">${open ? (worldDone(wi) ? '✓' : wi + 1) : '🔒'}</span>
-        <span class="winfo"><b>${wi + 1}. ${w.name}</b><small>${open ? w.rule : lockText(wi)}</small><span class="bar2"><i style="width:${st / 30 * 100}%"></i></span></span>
-        <span class="wst">⭐ ${st}/30</span></button>`;
-    }).join('')}</div></div></div>`);
-}
-
-function renderMap(w) {
-  cur = null; curWorld = w; setColor(W[w].color);
-  const off = [-1, 0, 1, 2, 1, 0, -1, -2, -1, 0];
-  const nodes = W[w].levels.map((lv, k) => {
-    const i = w * 10 + k, u = levelOpen(i), isCur = u && !best(i);
-    return `<div class="nw" style="transform:translateX(${off[k] * 40}px)">
-      <button class="node ${u ? '' : 'locked'} ${isCur ? 'cur' : ''} ${lv.boss ? 'boss' : ''}" data-act="${u ? 'open' : 'lvl-lock'}" data-i="${i}" aria-label="Niveau ${k + 1}">${u ? (lv.boss ? '👑' : k + 1) : '🔒'}</button>
-      <div class="nst">${u ? starsTxt(best(i)) : ''}</div></div>`;
-  }).join('');
-  const bd = worldDone(w), op = save.chests.includes(w);
-  const chest = `<div class="nw"><button class="node chest ${bd ? (op ? '' : 'cur') : 'locked'}" data-act="${bd && !op ? 'chest' : 'chest-info'}" data-w="${w}" aria-label="Coffre">${op ? '📭' : '🎁'}</button><div class="nst t">${op ? 'Coffre ouvert' : 'Coffre'}</div></div>`;
-  const nxt = w < 9 ? `<button class="soon" data-act="${worldOpen(w + 1) ? 'map' : 'world-lock'}" data-w="${w + 1}"><b>Monde ${w + 2} · ${W[w + 1].name}</b><span>${worldOpen(w + 1) ? 'Ouvert ▶' : '🔒 ' + lockText(w + 1)}</span></button>` : '';
-  show('map', `<div class="screen">
-    <header class="bar"><button class="icon" data-act="worlds" aria-label="Retour">‹</button><div class="ttl"><small>Monde ${w + 1}</small>${W[w].name}</div><span class="chip">⭐ ${worldStars(w)}/30</span></header>
-    <div class="scroll"><div class="path">${nodes}${chest}${nxt}</div></div></div>`);
-  const t = app.querySelector('.node.cur'); if (t) t.scrollIntoView({ block: 'center' });
-}
-
-/* ---------- dessin des énigmes ---------- */
-function cellH(v, extra = '') {
-  if (v === FOG) return `<span class="cell fog ${extra}">☁</span>`;
-  const s = String(v);
-  return `<span class="cell${v === '?' ? ' q' : ''}${v === '' ? ' blank' : ''}${s.length >= 4 ? ' long' : ''} ${extra}">${s}</span>`;
-}
-function symH(expr) {
-  return [...expr].map(ch => N.SYMBOLS.includes(ch) ? `<b class="sym" style="color:${CONFIG.symColors[ch]}">${ch}</b>` : (ch in N.OPS ? `<i class="opx">${ch}</i>` : ch)).join('');
-}
-function circleH(c) {
-  const pos = [[50, 16], [81, 70], [19, 70]];
-  const t = v => v === FOG ? '☁' : v;
-  return `<svg viewBox="0 0 100 100" class="circ"><circle cx="50" cy="52" r="36" class="ring"/>
-    <text x="50" y="52" class="ctr">${c.c === '?' ? '<tspan fill="#FFD23F">?</tspan>' : t(c.c)}</text>
-    ${c.out.map((n, k) => `<circle cx="${pos[k][0]}" cy="${pos[k][1]}" r="13" class="dot${n === '?' ? ' q' : n === FOG ? ' fog' : ''}"/><text x="${pos[k][0]}" y="${pos[k][1]}" class="dn">${t(n)}</text>`).join('')}</svg>`;
-}
-function gridH(v) {
-  const m = v.cells[0].length, sums = !!v.rs;
-  const cols = m + (sums ? 1 : 0);
-  let h = `<div class="grid ${v.box ? 'box' : ''}" style="--cols:${cols};grid-template-columns:repeat(${cols},minmax(0,1fr))">`;
-  v.cells.forEach((r, i) => {
-    r.forEach((c, j) => { h += cellH(c, v.box && (Math.floor(i / 2) + Math.floor(j / 2)) % 2 === 0 ? 'tint' : ''); });
-    if (sums) h += cellH(v.rs[i], 'sum');
-  });
-  if (sums) { v.cs.forEach(c => { h += cellH(c, 'sum'); }); h += '<span></span>'; }
-  return h + '</div>';
-}
-function shapeH(k, p) {
-  const L = (x, y, t, c = 'lbl') => `<text x="${x}" y="${y}" class="${c}">${t}</text>`;
-  let s = '';
-  if (k === 'rectArea' || k === 'rectPerim') {
-    const sc = Math.min(150 / p.w, 90 / p.h), w = p.w * sc, h = p.h * sc, x = (200 - w) / 2, y = (120 - h) / 2;
-    s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" class="shp"/>` + L(x + w / 2, y + h + 14, p.w) + L(x + w + 12, y + h / 2, p.h) + L(x + w / 2, y + h / 2, '?', 'lbl q');
-  } else if (k === 'angle') {
-    // triangle dessiné avec les vrais angles
-    const r = Math.PI / 180, ta = Math.tan(p.a * r), tb = Math.tan(p.b * r), cx = tb / (ta + tb), cy = cx * ta;
-    const sc = Math.min(170, 112 / cy), x0 = (200 - sc) / 2, yb = 128, C = [x0 + cx * sc, yb - cy * sc];
-    const ga = [x0 + 30 * Math.cos(p.a * r / 2), yb - 30 * Math.sin(p.a * r / 2)], gb = [x0 + sc - 30 * Math.cos(p.b * r / 2), yb - 30 * Math.sin(p.b * r / 2)];
-    const gc = [C[0] + (x0 + sc / 2 - C[0]) * .3, C[1] + (yb - C[1]) * .32];
-    s = `<polygon points="${x0},${yb} ${x0 + sc},${yb} ${C[0]},${C[1]}" class="shp"/>` + L(ga[0], ga[1], p.a + '°') + L(gb[0], gb[1], p.b + '°') + L(gc[0], gc[1], '?', 'lbl q');
-  } else if (k === 'triCount') {
-    const ax = 100, ay = 8, by = 132, x0 = 15, x1 = 185;
-    s = `<polygon points="${ax},${ay} ${x0},${by} ${x1},${by}" class="shp"/>`;
-    for (let i = 1; i < p.parts; i++) { const x = x0 + (x1 - x0) * i / p.parts; s += `<line x1="${ax}" y1="${ay}" x2="${x}" y2="${by}" class="ln"/>`; }
-    for (let j = 1; j <= p.h; j++) { const t = j / (p.h + 1), y = ay + (by - ay) * t, hw = (x1 - x0) / 2 * t; s += `<line x1="${ax - hw}" y1="${y}" x2="${ax + hw}" y2="${y}" class="ln"/>`; }
-  } else if (k === 'squares') {
-    const z = 124, x0 = 38, y0 = 4, c = z / p.n;
-    s = `<rect x="${x0}" y="${y0}" width="${z}" height="${z}" class="shp"/>`;
-    for (let i = 1; i < p.n; i++) s += `<line x1="${x0 + c * i}" y1="${y0}" x2="${x0 + c * i}" y2="${y0 + z}" class="ln"/><line x1="${x0}" y1="${y0 + c * i}" x2="${x0 + z}" y2="${y0 + c * i}" class="ln"/>`;
-  } else if (k === 'lArea') {
-    const sc = Math.min(140 / p.W, 105 / p.H), X = v => 32 + v * sc, Y = v => 8 + v * sc;
-    const pts = [[0, 0], [p.W - p.cw, 0], [p.W - p.cw, p.ch], [p.W, p.ch], [p.W, p.H], [0, p.H]].map(([a, b]) => X(a) + ',' + Y(b)).join(' ');
-    s = `<polygon points="${pts}" class="shp"/>` + L(X(p.W / 2), Y(p.H) + 13, p.W) + L(X(0) - 12, Y(p.H / 2), p.H) + L(X(p.W - p.cw / 2), Y(p.ch) - 10, p.cw) + L(X(p.W - p.cw) + 10, Y(p.ch / 2), p.ch) + L(X((p.W - p.cw) / 2), Y((p.H + p.ch) / 2), '?', 'lbl q');
-  } else if (k === 'polySum') {
-    const pts = []; for (let i = 0; i < p.n; i++) { const a = -Math.PI / 2 + 2 * Math.PI * i / p.n; pts.push((100 + 60 * Math.cos(a)).toFixed(1) + ',' + (70 + 60 * Math.sin(a)).toFixed(1)); }
-    s = `<polygon points="${pts.join(' ')}" class="shp"/>` + L(100, 72, '?', 'lbl q');
-  } else if (k === 'strip') {
-    const x0 = 10, z = 180 / p.n; s = `<rect x="${x0}" y="48" width="180" height="44" class="shp"/>`;
-    for (let i = 1; i < p.n; i++) s += `<line x1="${x0 + z * i}" y1="48" x2="${x0 + z * i}" y2="92" class="ln"/>`;
-  }
-  return `<div class="shape"><svg viewBox="0 0 200 140">${s}</svg></div>`;
-}
-function drawViz(v) {
-  if (v.type === 'seq') {
-    if (v.col) return `<div class="seqcol">${v.items.map(x => cellH(x)).join('')}</div>`;
-    return `<div class="seq ${v.items.length > 7 ? 'many' : ''}" style="grid-template-columns:repeat(${v.items.length},minmax(0,1fr))">${v.items.map(x => cellH(x)).join('')}</div>`;
-  }
-  if (v.type === 'rows') return `<div class="rows">${v.rows.map(r => `<div class="row">${cellH(r[0])}<span class="op">${v.sym}</span>${cellH(r[1])}<span class="op">=</span>${cellH(r[2])}</div>`).join('')}</div>`;
-  if (v.type === 'pyr') return `<div class="pyr">${v.rows.map(r => `<div class="prow">${r.map(x => cellH(x)).join('')}</div>`).join('')}</div>`;
-  if (v.type === 'circles') return `<div class="circles">${v.circles.map(circleH).join('')}</div>`;
-  if (v.type === 'eqs') return `<div class="eqs">${v.lines.map(l => `<div class="eq">${symH(l.e)}<i class="opx">=</i>${l.v === '?' || l.v === FOG ? cellH(l.v) : `<b>${l.v}</b>`}</div>`).join('')}</div>`;
-  if (v.type === 'grid') return gridH(v);
-  if (v.type === 'signs') return `<div class="signs ${v.nums.length > 3 ? 'long' : ''}">${v.nums.map((n, j) => `<b>${n}</b>` + (j < v.nums.length - 1 ? `<span class="slot" data-j="${j}">?</span>` : '')).join('')}<i class="opx">=</i><b>${v.res}</b></div>`;
-  if (v.type === 'shape') return shapeH(v.kind, v.p);
-  return '';
-}
-
-/* ---------- jouer une énigme ---------- */
-const isSigns = () => cur && cur.def.viz.type === 'signs';
-function startLevel(i) { startPuzzle(LV[i], { kind: 'level', i }); }
-function startPuzzle(def, mode) {
-  cur = { def, mode, input: '', mistakes: 0, hint: false, done: false };
-  let sub, title, back, right;
-  if (mode.kind === 'level') { setColor(W[def.w].color); sub = `Monde ${def.w + 1} · ${W[def.w].name}`; title = def.boss ? '👑 Boss' : 'Niveau ' + (def.k + 1); back = 'map'; }
-  else if (mode.kind === 'daily') { setColor('#FF8C42'); sub = dateFR(); title = '🎯 Défi du jour'; back = 'home'; }
-  else { setColor('#8FA3BF'); sub = 'Mode infini'; title = 'Score ' + inf.score; back = 'inf-quit'; }
-  right = mode.kind === 'inf'
-    ? `<div class="lives">${'❤️'.repeat(inf.lives)}${'🖤'.repeat(CONFIG.infLives - inf.lives)}</div>`
-    : `<button class="icon hint" data-act="hint" aria-label="Indice">💡<em>${save.hints}</em></button>`;
-  const time = mode.kind === 'inf' ? Math.max(CONFIG.infTime[1], CONFIG.infTime[0] - inf.score) : (def.time || 0);
-  const sg = def.viz.type === 'signs';
-  const keys = sg
-    ? ['+', '−', '×', '÷'].map(s => `<button data-act="key" data-v="${s}">${s}</button>`).join('') + '<button data-act="del" aria-label="Effacer">⌫</button><button data-act="ok" class="ok" aria-label="Valider">✓</button>'
-    : [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-act="key" data-v="${n}">${n}</button>`).join('') + '<button data-act="del" aria-label="Effacer">⌫</button><button data-act="key" data-v="0">0</button><button data-act="ok" class="ok" aria-label="Valider">✓</button>';
-  show(mode.kind === 'level' ? 'level' : mode.kind, `<div class="screen">
-    <header class="bar"><button class="icon" data-act="${back}" data-w="${def.w ?? ''}" aria-label="Retour">‹</button><div class="ttl"><small>${sub}</small>${title}</div>${right}</header>
-    ${time ? '<div class="timer"><i id="tbar"></i></div>' : ''}
-    <div class="puzzle"><p class="q">${def.q}</p><div class="viz">${drawViz(def.viz)}</div><div id="hintbox"></div></div>
-    <div class="answer empty" id="answer">?</div>
-    <div class="pad ${sg ? 'signs' : ''}">${keys}</div></div>`);
-  if (time) startTimer(time);
-}
-function showAnswer() {
-  const a = $('#answer'); if (!a) return;
-  a.textContent = cur.input || '?'; a.classList.toggle('empty', !cur.input);
-  a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); setTimeout(() => a.classList.remove('pop'), 100);
-  if (isSigns()) app.querySelectorAll('.slot').forEach((s, j) => { s.textContent = cur.input[j] || '?'; s.classList.toggle('on', !!cur.input[j]); });
-}
-function key(d) {
-  if (!cur || cur.done) return;
-  const max = isSigns() ? cur.def.answer.length : CONFIG.maxDigits;
-  if (cur.input.length >= max) return;
-  cur.input = (cur.input === '0' ? '' : cur.input) + d; showAnswer();
-}
-function del() { if (!cur || cur.done) return; cur.input = cur.input.slice(0, -1); showAnswer(); }
-
-function hint() {
-  if (!cur || cur.done) return;
-  const box = $('#hintbox');
-  if (cur.hint) { box.innerHTML = `<div class="hintbox">💡 ${cur.def.hint}</div>`; return; }
-  if (save.hints <= 0) { box.innerHTML = '<div class="hintbox">Plus d\'indice 💡. Gagne-en avec le défi du jour, les combos et les coffres.</div>'; return; }
-  box.innerHTML = `<div class="hintbox">Utiliser 1 💡 ? (il t'en reste ${save.hints})<br>Tu auras 1 ⭐ au maximum.
-    <div class="row2"><button class="sec" data-act="hint-no">Non</button><button class="sec" data-act="hint-yes">Oui</button></div></div>`;
-}
-function hintYes() {
-  save.hints--; persist(); cur.hint = true;
-  const b = app.querySelector('.hint'); if (b) { b.classList.add('used'); b.querySelector('em').textContent = save.hints; }
-  hint();
-}
-
-function check() {
-  if (!cur || cur.done || !cur.input) return;
-  const L = cur.def;
-  if (isSigns() && cur.input.length < L.answer.length) { buzz('light'); toast(`Il faut ${L.answer.length} signes`); return; }
-  const ok = isSigns() ? cur.input === L.answer : parseInt(cur.input, 10) === L.answer;
-  if (ok) return win();
-  if (cur.mode.kind === 'inf') return infFail('Raté !');
-  cur.mistakes++;
-  const a = $('#answer'); a.classList.remove('bad'); void a.offsetWidth; a.classList.add('bad');
-  sfx('bad'); buzz('bad'); shake();
-  if (save.combo) { save.combo = 0; persist(); }
-  setTimeout(() => { if (!cur || cur.done) return; a.classList.remove('bad'); cur.input = ''; showAnswer(); }, 550);
-}
-
-/* ---------- chrono ---------- */
-function startTimer(sec) {
-  let used = 0, last = performance.now(), tick = 0;
-  timer = setInterval(() => {
-    const now = performance.now(); if (!document.hidden) used += (now - last) / 1000; last = now;
-    if (!cur || cur.done) { stopTimer(); return; }
-    const left = sec - used, bar = $('#tbar'); if (!bar) { stopTimer(); return; }
-    bar.style.width = Math.max(0, left / sec * 100) + '%'; bar.classList.toggle('low', left < 5);
-    const s = Math.ceil(left); if (left < 5 && s !== tick && s > 0) { tick = s; sfx('tick'); }
-    if (left <= 0) { stopTimer(); timeUp(); }
-  }, 100);
-}
-function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
-function timeUp() {
-  if (!cur || cur.done) return;
-  if (cur.mode.kind === 'inf') return infFail('Temps écoulé !');
-  cur.done = true; sfx('lose'); buzz('bad'); shake();
-  overlay(`<div class="win"><h2>⏱️ Temps écoulé !</h2><p class="tip">Pas grave : tu peux réessayer autant de fois que tu veux.</p>
-    <button class="big" data-act="retry">Réessayer</button>
-    <button class="sec" data-act="${cur.mode.kind === 'level' ? 'map' : 'home'}" data-w="${cur.def.w ?? ''}">${cur.mode.kind === 'level' ? 'Carte' : 'Accueil'}</button></div>`);
-}
-
-/* ---------- victoire ---------- */
-function overlay(inner) { const o = document.createElement('div'); o.className = 'overlay'; o.innerHTML = inner; app.appendChild(o); return o; }
-function win() {
-  cur.done = true; stopTimer();
-  const a = $('#answer'); if (a) a.classList.add('ok');
-  if (cur.mode.kind === 'inf') return infWin();
-  const L = cur.def, m = cur.mode;
-  const stars = cur.hint ? 1 : (cur.mistakes ? 2 : 3);
-  const rewards = [];
-  let comboLine = '';
-  if (m.kind === 'level') {
-    if (stars > best(m.i)) save.best[m.i] = stars;
-    if (stars === 3) {
-      save.combo++; save.bestCombo = Math.max(save.bestCombo, save.combo);
-      if (save.combo >= 2) comboLine = `<p class="combo">🔥 Combo ×${save.combo}</p>`;
-      if (save.combo % CONFIG.comboReward === 0) { save.hints++; rewards.push(`Combo ×${save.combo} : +1 💡`); }
-    } else save.combo = 0;
-  } else {
-    if (save.daily.last !== dayStr()) {
-      save.daily = { last: dayStr(), stars, count: (save.daily.count || 0) + 1 };
-      save.hints += CONFIG.dailyReward; rewards.push(`Défi réussi : +${CONFIG.dailyReward} 💡`); award('d1');
-    } else if (stars > save.daily.stars) save.daily.stars = stars;
-  }
-  touchStreak(); persist(); checkBadges();
-  const titles = stars === 3 ? ['Parfait !', 'Génial !', 'Excellent !'] : ['Bravo !', 'Bien joué !', 'Réussi !'];
-  const title = L.boss ? 'Boss battu ! 👑' : titles[Math.floor(Math.random() * titles.length)];
-  let main = '', row = '';
-  if (m.kind === 'level') {
-    const w = L.w, lastOfWorld = L.k === 9;
-    if (lastOfWorld && !save.chests.includes(w)) main = `<button class="big" data-act="chest" data-w="${w}">🎁 Ouvrir le coffre</button>`;
-    else if (!lastOfWorld) main = '<button class="big" data-act="next">Niveau suivant</button>';
-    else if (w < 9) main = `<button class="big" data-act="${worldOpen(w + 1) ? 'map' : 'worlds'}" data-w="${w + 1}">Monde suivant ▶</button>`;
-    row = `<div class="row2"><button class="sec" data-act="retry">Rejouer</button><button class="sec" data-act="map" data-w="${w}">Carte</button></div>`;
-  } else {
-    main = '<button class="big" data-act="share">Partager mon résultat</button>';
-    row = '<div class="row2"><button class="sec" data-act="home">Accueil</button></div>';
-  }
-  overlay(`<div class="win">
-    <h2>${title}</h2>
-    <div class="stars">${[1, 2, 3].map(k => `<span class="st ${k <= stars ? 'on' : ''}" style="animation-delay:${.15 + k * .18}s">★</span>`).join('')}</div>
-    ${comboLine}
-    <p class="exp">${L.explain}</p>
-    ${rewards.length ? `<div class="rew">${rewards.map((r, j) => `<span style="animation-delay:${.6 + j * .15}s">${r}</span>`).join('')}</div>` : ''}
-    ${stars < 3 ? '<p class="tip">Sans indice et sans erreur : 3 ⭐</p>' : ''}
-    ${main}${row}</div>`);
-  sfx('good'); buzz(stars === 3 ? 'big' : 'mid'); confetti(stars === 3 ? 60 : 30);
-  for (let k = 1; k <= stars; k++) setTimeout(() => sfx('star'), 250 + k * 180);
-  if (comboLine) setTimeout(() => sfx('combo'), 900);
-}
-
-/* ---------- coffres ---------- */
-function chest(w) {
-  if (save.chests.includes(w) || !worldDone(w)) return;
-  app.querySelector('.overlay')?.remove();
-  overlay(`<div class="win"><h2>Coffre du monde ${w + 1}</h2><button class="gift" data-act="chest-open" data-w="${w}" aria-label="Ouvrir">🎁</button><p class="tip">Touche le coffre pour l'ouvrir !</p></div>`);
-}
-function chestOpen(w, btn) {
-  if (save.chests.includes(w)) return;
-  save.chests.push(w); save.hints += CONFIG.chestHints;
-  if (w === 0) award('w1'); if (w === 4) award('w5'); if (w === 9) award('w10');
-  persist(); btn.classList.add('opening'); buzz('mid'); sfx('tick');
-  const th = CONFIG.themes.find(t => t.w === w + 1);
-  setTimeout(() => {
-    const box = btn.closest('.win');
-    const rew = [`+${CONFIG.chestHints} 💡 indices`];
-    if (th) rew.push(`🎨 Nouveau thème : ${th.n}`);
-    const end = w === 9;
-    box.innerHTML = `<h2>${end ? 'Tu as fini Numéria ! 👑' : 'Super coffre ! ✨'}</h2>
-      <div class="rew">${rew.map((r, j) => `<span style="animation-delay:${j * .15}s">${r}</span>`).join('')}</div>
-      ${end ? '<p class="tip">Les 100 niveaux sont terminés. Bravo ! Continue avec le défi du jour, le mode infini, et vise les 300 ⭐.</p>' : ''}
-      ${w < 9 ? `<button class="big" data-act="${worldOpen(w + 1) ? 'map' : 'worlds'}" data-w="${w + 1}">${worldOpen(w + 1) ? 'Monde suivant ▶' : 'Voir les mondes'}</button>` : '<button class="big" data-act="home">Accueil</button>'}
-      ${w < 9 && !worldOpen(w + 1) ? `<p class="tip">Pour le monde ${w + 2} : ${lockText(w + 1)}</p>` : ''}`;
-    sfx('chest'); buzz('big'); confetti(90);
-  }, 800);
-}
-
-/* ---------- défi du jour ---------- */
-function startDaily() {
-  const t = dayStr(); const def = N.generate(N.rng(+t.replace(/-/g, '')), 4);
-  startPuzzle(def, { kind: 'daily' });
-}
-async function shareDaily() {
-  const s = save.daily.last === dayStr() ? save.daily.stars : 0;
-  const txt = `Numéria — Défi du ${dateFR()}\n${'⭐'.repeat(s)}${'▫️'.repeat(3 - s)}\n🔥 Série : ${streakNow()} jour(s)`;
-  try {
-    if (Share) { await Share.share({ title: 'Numéria', text: txt, dialogTitle: 'Partager' }); return; }
-    if (navigator.share) { await navigator.share({ text: txt }); return; }
-    await navigator.clipboard.writeText(txt); toast('Résultat copié ✅');
-  } catch (e) { try { await navigator.clipboard.writeText(txt); toast('Résultat copié ✅'); } catch (_) {} }
-}
-
-/* ---------- mode infini ---------- */
-function startInf() { inf = { score: 0, lives: CONFIG.infLives, seed: Math.floor(Math.random() * 1e9) }; nextInf(); }
-function nextInf() { if (!inf) return; const d = Math.min(10, Math.floor(inf.score / 3)); startPuzzle(N.generate(N.rng(inf.seed + inf.score * 977), d), { kind: 'inf' }); }
-function infWin() {
-  inf.score++; sfx('good'); buzz('light'); confetti(18);
-  const t = app.querySelector('.ttl'); if (t) t.lastChild.textContent = 'Score ' + inf.score;
-  setTimeout(nextInf, 650);
-}
-function infFail(why) {
-  cur.done = true; stopTimer(); inf.lives--;
-  const ans = cur.def.answer;
-  const a = $('#answer'); if (a) { a.classList.add('bad'); a.textContent = ans; }
-  sfx('bad'); buzz('bad'); shake(); toast(`${why} La réponse était ${ans}`);
-  const l = app.querySelector('.lives'); if (l) l.textContent = '❤️'.repeat(Math.max(0, inf.lives)) + '🖤'.repeat(CONFIG.infLives - Math.max(0, inf.lives));
-  setTimeout(inf.lives <= 0 ? infOver : nextInf, 1500);
-}
-function infOver() {
-  if (!inf) return;
-  const sc = inf.score, rec = sc > save.inf;
-  if (rec) save.inf = sc; if (sc >= 10) award('i10'); if (sc >= 25) award('i25'); persist();
-  overlay(`<div class="win"><h2>${rec && sc ? 'Nouveau record ! 🎉' : 'Partie terminée'}</h2><div class="score">${sc}</div>
-    <p class="tip">Record : ${save.inf}</p><button class="big" data-act="inf">Rejouer</button><button class="sec" data-act="home">Accueil</button></div>`);
-  sfx(rec && sc ? 'chest' : 'lose'); if (rec && sc) confetti(70);
-  inf = null;
-}
-
-/* ---------- badges, réglages, tuto ---------- */
-function renderBadges() {
-  setColor('#FFD23F');
-  show('badges', `<div class="screen"><header class="bar"><button class="icon" data-act="home" aria-label="Retour">‹</button><div class="ttl">Badges</div><span class="chip">${save.badges.length}/${CONFIG.badges.length}</span></header>
-    <div class="scroll"><div class="bgrid">${CONFIG.badges.map(b => `<div class="badge ${save.badges.includes(b.id) ? '' : 'off'}"><i>${b.e}</i><b>${b.n}</b><small>${b.d}</small></div>`).join('')}</div>
-    <p class="ver">Meilleur combo : ×${save.bestCombo} · Défis réussis : ${save.daily.count || 0}</p></div></div>`);
-}
-let appVersion = 'web';
-function renderSettings() {
-  show('settings', `<div class="screen"><header class="bar"><button class="icon" data-act="home" aria-label="Retour">‹</button><div class="ttl">Réglages</div><span class="icon"></span></header>
-    <div class="scroll"><div class="set">
-      <button class="sw" data-act="toggle" data-k="sound">🔊 Son<span>${save.sound ? 'Oui' : 'Non'}</span></button>
-      <button class="sw" data-act="toggle" data-k="vibe">📳 Vibrations<span>${save.vibe ? 'Oui' : 'Non'}</span></button>
-      <h3>Thème</h3>
-      <div class="themes">${CONFIG.themes.map((t, j) => { const o = themeOpen(t); return `<button class="th ${save.theme === j ? 'on' : ''} ${o ? '' : 'lock'}" data-act="${o ? 'theme' : 'theme-lock'}" data-j="${j}"><i style="background:${t.bg}"></i>${o ? t.n : '🔒 Monde ' + t.w}</button>`; }).join('')}</div>
-      <h3>Aide</h3>
-      <button class="sw" data-act="intro">❓ Comment jouer</button>
-      <button class="sw" data-act="reset"><b class="danger">🗑️ Tout recommencer</b></button>
-      <p class="ver">Numéria · version ${appVersion} · ❄️ gels de série : ${save.streak.freeze}</p>
-    </div></div></div>`);
-}
-function showIntro() {
-  overlay(`<div class="win"><h2>Bienvenue ! 👋</h2>
-    <p class="exp">1. Regarde l'énigme et trouve le nombre qui manque.</p>
-    <p class="exp">2. Tape-le sur le clavier, puis touche ✓.</p>
-    <p class="exp">3. Sans indice et sans erreur = 3 ⭐. Les étoiles ouvrent les mondes suivants.</p>
-    <p class="tip">Reviens chaque jour pour le défi du jour et ta série 🔥.</p>
-    <button class="big" data-act="intro-ok">C'est parti !</button></div>`);
-}
-
-/* ---------- mise à jour ---------- */
-let updChecked = false, updInfo = null;
-async function checkUpdate() {
-  if (updInfo) return showUpd();
-  if (updChecked || !AppP) return; updChecked = true;
-  try {
-    const info = await AppP.getInfo(); appVersion = info.version || appVersion;
-    const local = parseInt(info.build, 10) || 0;
-    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
-    const r = await fetch(`https://api.github.com/repos/${CONFIG.repo}/releases/latest`, { signal: ctl.signal });
-    const j = await r.json(); const m = /1\.(\d+)/.exec(j.name || ''); const remote = m ? +m[1] : 0;
-    if (remote > local) { updInfo = '1.' + remote; showUpd(); }
-  } catch (e) {}
-}
-function showUpd() { const b = $('#update'); if (b && updInfo) b.innerHTML = `<a class="upd" href="${CONFIG.apk}">⬇️ Nouvelle version ${updInfo} disponible<small>Touche ici pour la télécharger, puis installe-la</small></a>`; }
-
-/* ======================= TOUCHES ======================= */
-app.addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b) return;
-  const act = b.dataset.act, w = b.dataset.w === '' || b.dataset.w === undefined ? null : +b.dataset.w;
-  if (act === 'key' || act === 'del') buzz('light');
-  switch (act) {
-    case 'home': renderHome(); break;
-    case 'continue': { const i = nextLevel(); if (i < 0) renderWorlds(); else if (levelOpen(i)) renderMap(LV[i].w); else { renderWorlds(); toast('Il te faut plus d\'étoiles ⭐ : rejoue des niveaux pour avoir 3 ⭐'); } break; }
-    case 'worlds': renderWorlds(); break;
-    case 'map': renderMap(w ?? (cur && cur.def.w) ?? curWorld); break;
-    case 'open': startLevel(+b.dataset.i); break;
-    case 'next': startLevel(cur.mode.i + 1); break;
-    case 'retry': if (cur.mode.kind === 'level') startLevel(cur.mode.i); else if (cur.mode.kind === 'daily') startDaily(); break;
-    case 'key': key(b.dataset.v); break;
-    case 'del': del(); break;
-    case 'ok': check(); break;
-    case 'hint': hint(); break;
-    case 'hint-yes': hintYes(); break;
-    case 'hint-no': $('#hintbox').innerHTML = ''; break;
-    case 'chest': chest(w); break;
-    case 'chest-open': chestOpen(w, b); break;
-    case 'chest-info': toast(save.chests.includes(w) ? 'Coffre déjà ouvert 📭' : 'Bats le boss 👑 pour ouvrir le coffre'); break;
-    case 'daily': startDaily(); break;
-    case 'share': shareDaily(); break;
-    case 'inf': startInf(); break;
-    case 'inf-quit': if (inf) { cur.done = true; stopTimer(); infOver(); } break;
-    case 'inf-lock': toast('Finis le monde 3 pour ouvrir le mode infini'); break;
-    case 'world-lock': toast('🔒 ' + lockText(w)); buzz('light'); break;
-    case 'lvl-lock': toast('Finis le niveau d\'avant'); break;
-    case 'badges': renderBadges(); break;
-    case 'settings': renderSettings(); break;
-    case 'toggle': save[b.dataset.k] = !save[b.dataset.k]; persist(); renderSettings(); break;
-    case 'theme': save.theme = +b.dataset.j; persist(); applyTheme(); renderSettings(); break;
-    case 'theme-lock': toast('Ouvre le coffre de ce monde pour avoir ce thème'); break;
-    case 'intro': showIntro(); break;
-    case 'intro-ok': save.intro = true; persist(); b.closest('.overlay').remove(); break;
-    case 'reset': overlay(`<div class="win"><h2>Tout recommencer ?</h2><p class="tip">Étoiles, badges, série et indices seront effacés.</p><button class="big" data-act="reset-yes" style="background:var(--bad)">Oui, tout effacer</button><button class="sec" data-act="reset-no">Non</button></div>`); break;
-    case 'reset-yes': save = fresh(); save.intro = true; persist(); applyTheme(); renderHome(); toast('Tout est remis à zéro'); break;
-    case 'reset-no': b.closest('.overlay').remove(); break;
-  }
-});
-document.addEventListener('keydown', e => {
-  if (!cur || cur.done) return;
-  if (isSigns()) { const m = { '+': '+', '-': '−', '*': '×', 'x': '×', '/': '÷' }[e.key]; if (m) key(m); }
-  else if (/^[0-9]$/.test(e.key)) key(e.key);
-  if (e.key === 'Backspace') del(); else if (e.key === 'Enter') check();
-});
-// bouton « retour » d'Android : remonter d'un écran au lieu de quitter
-if (AppP) quiet(AppP.addListener('backButton', () => {
-  const ov = app.querySelector('.overlay');
-  if (ov && !ov.querySelector('[data-act=chest-open]') && screen !== 'level' && screen !== 'daily' && screen !== 'inf') { ov.remove(); return; }
-  if (screen === 'level') renderMap(cur.def.w);
-  else if (screen === 'inf') { if (inf) { cur.done = true; stopTimer(); infOver(); } else renderHome(); }
-  else if (screen === 'map') renderWorlds();
-  else if (screen !== 'home') renderHome();
-  else quiet(AppP.exitApp());
-}));
-
-/* ======================= DÉMARRAGE ======================= */
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !native) navigator.serviceWorker.register('sw.js').catch(() => {});
-applyTheme();
-renderHome();
-window.__numeria = { LV, get save() { return save; }, get cur() { return cur; }, get inf() { return inf; }, CONFIG, renderHome, startLevel };
-}
-</script>
+<script src="modes.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

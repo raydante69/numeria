@@ -1,9 +1,10 @@
 # Numéria
 
-Jeu d'énigmes de maths et de logique pour Android : 10 mondes, 100 niveaux, défi du jour, série de jours, coffres, badges, combos et mode infini.
+Jeu d'énigmes de maths et de logique pour Android, dans un cahier d'école : 10 mondes, 100 niveaux, boss en 3 étapes, équation mystère du jour, mots croisés de nombres, contre-la-montre, quêtes, boutique et collection.
 
-- Le jeu : `docs/index.html` (réglages dans `CONFIG`, en haut du script)
+- Le jeu : `docs/index.html` (style) et `docs/app.js` (logique)
 - Les 100 niveaux : `docs/levels.js` (les réponses sont calculées toutes seules)
+- Les règles des modes : `docs/modes.js`, l'écran et l'économie : `docs/app.js` (réglages dans `CONFIG`)
 - Le projet Android : dossier `android/`
 - Les images de l'icône : dossier `assets/`
 
@@ -61,8 +62,8 @@ Attention : avec un **compte personnel**, Google demande d'abord un **test ferm�
 
 ## 5. Modifier le jeu
 
-1. Change `docs/index.html` ou `docs/levels.js`.
-2. Dans `docs/sw.js`, augmente le numéro de `numeria-v2` (v3, v4…) pour mettre à jour la version web.
+1. Change `docs/app.js`, `docs/levels.js` ou `docs/index.html`.
+2. Dans `docs/sw.js`, augmente le numéro de `numeria-v4` (v5, v6…) pour mettre à jour la version web.
 3. Envoie sur GitHub : un nouvel APK est fabriqué tout seul.
 
 ## 6. Changer l'icône

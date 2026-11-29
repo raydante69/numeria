@@ -1,7 +1,8 @@
 // Permet au jeu de marcher sans internet.
 // Après une modification du jeu, change v1 → v2 pour forcer la mise à jour.
-const CACHE = 'numeria-v3';
-const FILES = ['./', './index.html', './levels.js', './manifest.webmanifest',
+const CACHE = 'numeria-v4';
+const FILES = ['./', './index.html', './levels.js', './modes.js', './icons.js', './app.js', './manifest.webmanifest',
+  './fonts/rubik-latin-500-normal.woff2', './fonts/rubik-latin-700-normal.woff2', './fonts/rubik-latin-800-normal.woff2', './fonts/caveat-latin-600-normal.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

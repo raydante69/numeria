@@ -1,27 +1,33 @@
-# GAME.md — Numéria
+# GAME.md — Numéria, le cahier d'énigmes
 
 ## L'idée
-Un jeu d'énigmes de maths et de logique : on trouve le nombre (ou les signes) qui manque, on le tape, on valide.
+Un jeu d'énigmes de maths et de logique dans un cahier d'école : on trouve le nombre (ou les signes) qui manque, on le tape, on valide.
 
-## Fait ✅
-- 10 mondes × 10 niveaux = 100 niveaux (`docs/levels.js`), niveau 10 = boss
-  1. Les bases (suites, + −) · 2. Symboles · 3. Multiplier (× ÷, ordre des calculs) · 4. Grilles (totaux, carrés magiques, mini-sudoku)
-  5. Chrono (temps limité) · 6. Signes cachés (clavier + − × ÷) · 7. Formes (aires, angles, compter) · 8. Pièges (règles bizarres)
-  9. Brouillard (cases cachées ☁) · 10. Maître (tout mélangé)
-- Étoiles : 1 = réussi, 2 = sans indice, 3 = sans indice et sans erreur
-- Étoiles = clés : il faut 18 ⭐ × numéro du monde pour ouvrir le suivant
-- Coffre à la fin de chaque monde : +3 💡, thèmes de couleur (mondes 2, 4, 6, 8, 10)
-- Indices 💡 : 3 au départ, gagnés avec le défi du jour, les combos (tous les 5 parfaits) et les coffres
-- Défi du jour (le même pour tout le monde) + partage du résultat
-- Série de jours 🔥 + gel de série ❄️ (1 gagné tous les 7 jours, max 2)
-- Combo de niveaux parfaits, 15 badges
-- Mode infini (ouvert après le monde 3) : 3 vies, temps qui diminue, record
-- Réglages : son, vibrations, thème, tuto, remise à zéro
-- Effets : confettis, tremblement, vibrations, sons faits en code
-- Android : APK fabriqué par GitHub à chaque mise à jour, bannière « Nouvelle version » dans le jeu
-- Test automatique : `node` vérifie que les 100 niveaux ont une seule bonne réponse
+## Direction artistique
+- Cahier à petits carreaux (Seyès) avec marge rouge, encre bleue, surligneur jaune pour le « ? »
+- Corrections au stylo rouge (police Caveat), tampons « Très bien ! », étoiles en gommettes dorées
+- Interface en Rubik, icônes SVG dessinées sur mesure (aucun émoji)
+- Thèmes : Cahier, Ardoise (gratuits), Plan, Kraft, Menthe, Or (coffres), Nuit, Rose (boutique)
+
+## Fait
+- 10 mondes × 10 niveaux, boss en 3 étapes (`docs/levels.js`, réponses calculées, unicité testée)
+- 3 erreurs max par niveau ; étoiles : 3 = sans erreur ni aide, 2 = une erreur, 1 = sinon ; après un échec, 2 étoiles max
+- Médaille de vitesse ; mondes ouverts avec 20 étoiles × numéro du monde
+- Bons points : gagnés selon la qualité ; aides (indice, premier chiffre) de plus en plus chères dans la journée ; boutique
+- Récompense de chaque jour sur 7 jours, série de jours, gel de série
+- 3 quêtes par jour + bonus ; niveau de joueur avec titres
+- Coffre unique par monde + 10 images à collectionner ; 15 badges
+- Équation mystère (une par jour, 6 essais, à partager) — `docs/modes.js`
+- Mots croisés de nombres (4 difficultés, grilles illimitées) — `docs/modes.js`
+- Contre-la-montre 60 s (record, bons points plafonnés par jour)
+- Sons rares et doux (notes qui montent avec le combo), volume réglable
+- Android : APK fabriqué par GitHub, bannière « Nouvelle version » dans le jeu
+
+## Équilibrage (CONFIG dans `docs/app.js`)
+- Niveau : 4 / 8 / 12 bons points (× 2 pour un boss), médaille +5
+- Indice 50 (+25 à chaque aide du jour), premier chiffre = 2 × le prix de l'indice
+- Jeu parfait complet ≈ 3 700 bons points au total
 
 ## Idées pour plus tard
 - Classement entre amis (demande un serveur)
-- Événements du week-end
-- Publication sur le Play Store (voir README)
+- Événements du week-end, nouveaux mondes
