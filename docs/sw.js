@@ -1,6 +1,6 @@
 // Permet au jeu de marcher sans internet.
 // Après une modification du jeu, change v1 → v2 pour forcer la mise à jour.
-const CACHE = 'numeria-v2';
+const CACHE = 'numeria-v3';
 const FILES = ['./', './index.html', './levels.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
