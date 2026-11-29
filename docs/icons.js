@@ -11,8 +11,8 @@ const ICONS = {
   settings: '<path d="M4 7.5h9M17.5 7.5H20M4 16.5h3M11.5 16.5H20"/><circle cx="15.2" cy="7.5" r="2.2"/><circle cx="9.2" cy="16.5" r="2.2"/>',
   star: `<path ${F} d="M12 2.9l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.98l-5.5 2.87 1.05-6.12L3.1 9.4l6.15-.9z"/>`,
   starLine: '<path d="M12 2.9l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.98l-5.5 2.87 1.05-6.12L3.1 9.4l6.15-.9z"/>',
-  point: `<rect x="3.2" y="6" width="17.6" height="12" rx="2.4" ${F}/><path d="M12 8.7l1.05 2.15 2.35.34-1.7 1.66.4 2.34L12 14.08l-2.1 1.1.4-2.34-1.7-1.66 2.35-.34z" fill="var(--paper,#fff)" stroke="none"/>`,
-  flame: `<path ${F} d="M12.3 2.8c.4 3.1 4.9 4.9 4.9 10.2a5.2 5.2 0 0 1-10.4 0c0-2.3 1.1-3.8 2.3-4.8.2 1.5 1 2.6 2.1 2.8-.7-3.2.6-5.9 1.1-8.2z"/>`,
+  coin: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.6"/>',
+  flame: '<path d="M12.3 2.8c.4 3.1 4.9 4.9 4.9 10.2a5.2 5.2 0 0 1-10.4 0c0-2.3 1.1-3.8 2.3-4.8.2 1.5 1 2.6 2.1 2.8-.7-3.2.6-5.9 1.1-8.2z"/>',
   bulb: '<path d="M9.2 17.6h5.6M10.2 21h3.6M12 3.2a5.9 5.9 0 0 0-3.5 10.6c.7.6 1 1.3 1 2.1v1.7h5v-1.7c0-.8.3-1.5 1-2.1A5.9 5.9 0 0 0 12 3.2z"/>',
   eye: '<path d="M2.6 12S6.1 5.6 12 5.6 21.4 12 21.4 12 17.9 18.4 12 18.4 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.9"/>',
   lock: '<rect x="5.2" y="10.6" width="13.6" height="9.8" rx="2.4"/><path d="M8.6 10.6V8.1a3.4 3.4 0 0 1 6.8 0v2.5"/>',
@@ -28,7 +28,7 @@ const ICONS = {
   map: '<path d="M3.6 6.6 9 4.2l6 2.4 5.4-2.4v13.2L15 19.8l-6-2.4-5.4 2.4z"/><path d="M9 4.2v13.2M15 6.6v13.2"/>',
   bag: '<path d="M5.2 8.2h13.6l-1.1 12.2H6.3z"/><path d="M9 8.2V6.8a3 3 0 0 1 6 0v1.4"/>',
   album: '<rect x="4.6" y="3.4" width="12.6" height="16" rx="1.8"/><path d="M7.8 20.6h11.4V6.6"/><path d="M8.2 8.2h5.4M8.2 11.4h5.4"/>',
-  bolt: `<path ${F} d="M13.4 2.6 4.8 13.6h6.1l-1.3 7.8 8.6-11h-6.1z"/>`,
+  bolt: '<path d="M13.4 2.6 4.8 13.6h6.1l-1.3 7.8 8.6-11h-6.1z"/>',
   check: '<path d="m4.8 12.6 4.6 4.6 9.8-10"/>',
   close: '<path d="M6.2 6.2l11.6 11.6M17.8 6.2 6.2 17.8"/>',
   del: '<path d="M9.2 5.6h10a1.6 1.6 0 0 1 1.6 1.6v9.6a1.6 1.6 0 0 1-1.6 1.6h-10L3.4 12z"/><path d="m11.8 9.6 4.8 4.8M16.6 9.6l-4.8 4.8"/>',
@@ -39,7 +39,7 @@ const ICONS = {
   palette: '<path d="M12 3.4a8.6 8.6 0 1 0 0 17.2c1.2 0 1.8-.9 1.4-2-.4-1.2.3-2.5 1.6-2.5h1.8a3.7 3.7 0 0 0 3.7-3.7C20.5 7.2 16.7 3.4 12 3.4z"/><circle cx="7.8" cy="11.2" r="1.1" fill="currentColor"/><circle cx="10.6" cy="7.4" r="1.1" fill="currentColor"/><circle cx="15" cy="7.8" r="1.1" fill="currentColor"/>',
   tile: '<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>',
   snow: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.6 4.6 12 7l2.4-2.4M9.6 19.4 12 17l2.4 2.4M4.6 11l2.9 1-.8 2.8M19.4 13l-2.9-1 .8-2.8"/>',
-  play: `<path ${F} d="M8 5.2v13.6l11-6.8z"/>`,
+  play: '<path d="M8 5.2v13.6l11-6.8z"/>',
   retry: '<path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4M19.6 4.4v4.2h-4.2"/>',
   help: '<circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.5M12 16.8v.01"/>',
   trash: '<path d="M4.6 6.8h14.8M9.4 6.8V4.6h5.2v2.2M6.6 6.8l.9 13h9l.9-13"/>',
@@ -50,7 +50,7 @@ const ICONS = {
   dot: `<circle cx="12" cy="12" r="4" ${F}/>`
 };
 function ico(name, cls = '') {
-  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 }
 
 /* Dessins des images à collectionner (une par monde) */
@@ -77,7 +77,7 @@ const EMBLEMS = [
   '<g font-size="18" text-anchor="middle" fill="currentColor" stroke="none"><text x="24" y="36">2</text><text x="46" y="36">3</text><text x="68" y="36">5</text><text x="24" y="64">7</text><text x="46" y="64">11</text><text x="68" y="64">13</text></g><path d="M14 78h64" stroke-dasharray="3 5"/>'
 ];
 function emblem(i) {
-  return `<svg class="emb" viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMBLEMS[i] || ''}</svg>`;
+  return `<svg class="emb" viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMBLEMS[i] || ''}</svg>`;
 }
 
 /* Motif de fond d'un monde (petits signes très clairs) */
