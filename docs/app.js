@@ -22,18 +22,19 @@ const CONFIG = {
   questBonus: 30,
   eqRewards: [60, 50, 40, 30, 25, 20],
   rush: { time: 60, penalty: 5, coinsPer: 2, dayCap: 40 },
+  crossDayCap: 60,                      // jetons maximum par jour avec les mots croisés
   levelUpCoins: 40,                     // jetons à chaque nouveau niveau du joueur
   maxDigits: 6,
   worldColors: ['#7FB3AA', '#C99A72', '#9C92CF', '#7FA3CF', '#CF8AA2', '#8DBF7F', '#CF9583', '#B48BC6', '#8E9FB2', '#CDB27A'],
   symColors: { '▲': '#5FA399', '●': '#D08A5A', '■': '#8E80CF', '★': '#C9A845', '◆': '#C8708E' },
   themes: [
     { id: 'graphite', n: 'Graphite', v: { bg: '#212121', panel: '#252525', key: '#262626', keyhi: '#2F2F2F', edge: '#171717', line: '#383838', ink: '#E6E6E6', ink2: '#8E8E8E', ink3: '#555555' } },
-    { id: 'papier', n: 'Papier', v: { bg: '#ECECEA', panel: '#F5F5F3', key: '#F7F7F5', keyhi: '#E3E3E0', edge: '#CFCFCB', line: '#D6D6D2', ink: '#2A2A2A', ink2: '#767676', ink3: '#AEAEAA' } },
+    { id: 'papier', n: 'Papier', v: { bg: '#ECECEA', panel: '#F5F5F3', key: '#F7F7F5', keyhi: '#E3E3E0', edge: '#CFCFCB', line: '#D6D6D2', ink: '#2A2A2A', ink2: '#666666', ink3: '#AEAEAA', bad: '#B3473F', good: '#4E7F45' } },
     { id: 'ardoise', n: 'Ardoise', v: { bg: '#1E262B', panel: '#222B31', key: '#243037', keyhi: '#2C3940', edge: '#141A1E', line: '#34424A', ink: '#E3E9EC', ink2: '#8A9AA3', ink3: '#4E5D66' } },
     { id: 'sepia', n: 'Sépia', v: { bg: '#24201C', panel: '#29241F', key: '#2B2621', keyhi: '#352F29', edge: '#191613', line: '#3D362F', ink: '#EAE1D6', ink2: '#9C9082', ink3: '#5E554B' } },
     { id: 'encre', n: 'Encre', v: { bg: '#141B26', panel: '#18202D', key: '#1A2330', keyhi: '#222D3D', edge: '#0E131B', line: '#2A3547', ink: '#E2E8F2', ink2: '#8794A8', ink3: '#4A5568' } },
     { id: 'nuit', n: 'Nuit', v: { bg: '#0F0F10', panel: '#151516', key: '#171718', keyhi: '#202022', edge: '#080808', line: '#2A2A2C', ink: '#EDEDED', ink2: '#8A8A8C', ink3: '#4A4A4C' } },
-    { id: 'brume', n: 'Brume', v: { bg: '#E6EAEE', panel: '#EEF1F4', key: '#F2F4F7', keyhi: '#DDE2E7', edge: '#C6CDD4', line: '#CDD4DB', ink: '#26303A', ink2: '#6F7B87', ink3: '#A9B3BC' } },
+    { id: 'brume', n: 'Brume', v: { bg: '#E6EAEE', panel: '#EEF1F4', key: '#F2F4F7', keyhi: '#DDE2E7', edge: '#C6CDD4', line: '#CDD4DB', ink: '#26303A', ink2: '#5E6A76', ink3: '#A9B3BC', bad: '#B3473F', good: '#4E7F45' } },
     { id: 'or', n: 'Or', v: { bg: '#1C1A16', panel: '#211E19', key: '#23201A', keyhi: '#2D2921', edge: '#13110E', line: '#3A352B', ink: '#E9DDBF', ink2: '#A39673', ink3: '#5C5442' } }
   ],
   tiles: [{ id: 'fin', n: 'Fin' }, { id: 'arrondi', n: 'Arrondi' }, { id: 'nu', n: 'Souligné' }, { id: 'plein', n: 'Plein' }, { id: 'contraste', n: 'Clavier clair' }],
@@ -75,15 +76,15 @@ const CONFIG = {
   ],
   titles: [{ l: 1, n: 'Débutant' }, { l: 3, n: 'Apprenti' }, { l: 5, n: 'Calculateur' }, { l: 8, n: 'Logicien' }, { l: 11, n: 'Stratège' }, { l: 15, n: 'Expert' }, { l: 20, n: 'Virtuose' }, { l: 26, n: 'Génie' }, { l: 33, n: 'Grand maître' }],
   quests: [
-    { id: 'lv3', t: 'Finis 3 niveaux', n: 3, ev: 'level', r: 20 },
-    { id: 'perf2', t: 'Fais 2 niveaux sans faute', n: 2, ev: 'perfect', r: 25 },
-    { id: 'combo3', t: 'Fais un combo de 3', n: 3, ev: 'combo', r: 30, max: true },
+    { id: 'lv3', t: 'Gagne des étoiles sur 3 niveaux', n: 3, ev: 'level', r: 20, need: 'levels' },
+    { id: 'perf2', t: 'Fais 2 niveaux sans faute', n: 2, ev: 'perfect', r: 25, need: 'levels' },
+    { id: 'combo3', t: 'Fais un combo de 3', n: 3, ev: 'combo', r: 30, max: true, need: 'levels' },
     { id: 'eq', t: 'Trouve l\'équation mystère', n: 1, ev: 'eq', r: 20 },
     { id: 'cross', t: 'Finis un mot croisé', n: 1, ev: 'cross', r: 25, need: 'cross' },
     { id: 'rush', t: 'Marque 8 points au contre-la-montre', n: 8, ev: 'rush', r: 30, max: true, need: 'rush' },
-    { id: 'fast', t: 'Gagne une médaille de vitesse', n: 1, ev: 'fast', r: 25 },
-    { id: 'nohint', t: 'Finis 3 niveaux sans aide', n: 3, ev: 'nohint', r: 20 },
-    { id: 'boss', t: 'Bats un boss', n: 1, ev: 'boss', r: 35 }
+    { id: 'fast', t: 'Gagne une médaille de vitesse', n: 1, ev: 'fast', r: 25, need: 'fast' },
+    { id: 'nohint', t: 'Gagne des étoiles sur 3 niveaux sans aide', n: 3, ev: 'nohint', r: 20, need: 'levels' },
+    { id: 'boss', t: 'Gagne des étoiles sur un boss', n: 1, ev: 'boss', r: 35, need: 'boss' }
   ]
 };
 
@@ -102,7 +103,7 @@ const daySeed = () => +dayStr().replace(/-/g, '');
 function fresh() {
   return { v: 3, best: [], fast: [], failed: {}, coins: 100, xp: 0, vol: 60, vibe: true, themes: ['graphite', 'papier'], tiles: ['fin'], theme: 'graphite', tile: 'fin', freeze: 0,
     streak: { n: 0, last: '' }, cal: { day: 0, last: '' }, quests: { date: '', list: [], bonus: false }, helpDay: { date: '', n: 0 },
-    eq: { date: '', guesses: [], done: false, win: false, played: 0, wins: 0 }, cross: { solved: [0, 0, 0, 0] },
+    eq: { date: '', guesses: [], done: false, win: false, played: 0, wins: 0 }, cross: { solved: [0, 0, 0, 0], day: '', dayCoins: 0 }, attempt: {},
     rush: { best: 0, day: '', dayBest: 0, dayCoins: 0 }, chests: [], images: [], badges: [], combo: 0, bestCombo: 0, intro: false, eqIntro: false };
 }
 function grantChest(s, w, withCoins) {
@@ -122,6 +123,8 @@ function load() {
     o.themes = o.themes.filter(t => CONFIG.themes.some(x => x.id === t)); ['graphite', 'papier'].forEach(t => { if (!o.themes.includes(t)) o.themes.push(t); });
     o.tiles = o.tiles.filter(t => CONFIG.tiles.some(x => x.id === t)); if (!o.tiles.includes('fin')) o.tiles.push('fin');
     if (!o.themes.includes(o.theme)) o.theme = 'graphite'; if (!o.tiles.includes(o.tile)) o.tile = 'fin';
+    o.chests.forEach(w => grantChest(o, w, false)); // récompenses des coffres déjà ouverts
+    if (!o.attempt) o.attempt = {};
     return o;
   }
   // ancienne version : on garde les étoiles, la série et les coffres
@@ -132,7 +135,11 @@ function load() {
   f.chests = Array.isArray(s.chests) ? s.chests.slice() : [];
   f.chests.forEach(w => grantChest(f, w, false));
   f.badges = (s.badges || []).filter(id => CONFIG.badges.some(b => b.id === id));
-  if (s.streak) f.streak = { n: s.streak.n || 0, last: s.streak.last || '' };
+  if (s.streak) {
+    f.streak = { n: s.streak.n || 0, last: s.streak.last || '' };
+    f.freeze = Math.min(2, s.streak.freeze || 0);
+    if (f.streak.last) f.cal = { day: ((Math.max(1, f.streak.n) - 1) % 7) + 1, last: f.streak.last };
+  }
   f.vol = s.sound === false ? 0 : 60; f.vibe = s.vibe !== false; f.bestCombo = s.bestCombo || 0;
   return f;
 }
@@ -212,6 +219,7 @@ function nextToast() {
 function applyTheme() {
   const t = CONFIG.themes.find(x => x.id === save.theme) || CONFIG.themes[0];
   const r = document.documentElement.style;
+  r.setProperty('--bad', '#E07A72'); r.setProperty('--good', '#8DBF7F');
   Object.entries(t.v).forEach(([k, v]) => r.setProperty('--' + k, v));
   document.body.dataset.tile = save.tile;
   const m = $('meta[name=theme-color]'); if (m) m.content = t.v.bg;
@@ -237,7 +245,13 @@ const QDEF = Object.fromEntries(CONFIG.quests.map(q => [q.id, q]));
 function ensureQuests() {
   const t = dayStr(); if (save.quests.date === t) return;
   const r = N.rng(daySeed() + 17);
-  const pool = CONFIG.quests.filter(q => !q.need || (q.need === 'cross' ? crossOpen() : rushOpen()));
+  const can = {
+    cross: crossOpen, rush: rushOpen,
+    levels: () => LV.some(L => levelOpen(L.i) && best(L.i) < 3),
+    fast: () => LV.some(L => levelOpen(L.i) && !save.fast[L.i]),
+    boss: () => LV.some(L => L.boss && levelOpen(L.i) && best(L.i) < 3)
+  };
+  const pool = CONFIG.quests.filter(q => !q.need || can[q.need]());
   const pick = [];
   while (pick.length < 3 && pool.length) pick.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
   save.quests = { date: t, list: pick.map(q => ({ id: q.id, prog: 0, claimed: false })), bonus: false };
@@ -455,10 +469,12 @@ function keys(sg, opts = {}) {
 
 /* ---------- jouer un niveau ---------- */
 function startLevel(i) {
-  const L = LV[i];
-  cur = { def: L, mode: { kind: 'level', i }, stage: 0, input: '', prefix: '', errors: 0, help: false, done: false, t0: performance.now() };
+  const L = LV[i], a = save.attempt[i] || {}, same = !a.stage; // l'indice payé reste visible (étape 1)
+  cur = { def: L, mode: { kind: 'level', i }, stage: 0, input: same && a.prefix || '', prefix: same && a.prefix || '', hintShown: same && !!a.hint, errors: a.errors || 0, help: !!a.help, done: false, t0: performance.now() };
   renderLevel();
 }
+// garde les erreurs et les aides : quitter puis revenir ne les efface pas
+function keepAttempt() { if (cur && cur.mode.kind === 'level') { save.attempt[cur.mode.i] = { errors: cur.errors, help: cur.help, hint: !!cur.hintShown, prefix: cur.prefix, stage: cur.stage }; persist(); } }
 function renderLevel() {
   const L = cur.def, P = curP(); setColor(WC(L.w));
   const sg = P.viz.type === 'signs', tries = Array.from({ length: CONFIG.maxTries }, (_, j) => `<i class="${j < cur.errors ? 'used' : ''}"></i>`).join('');
@@ -475,17 +491,17 @@ function renderLevel() {
 function showAnswer() {
   const a = $('#answer'); if (!a) return;
   const v = a.querySelector('.val');
-  v.textContent = cur.input || 'Réponse'; v.classList.toggle('empty', !cur.input);
+  v.textContent = cur.input || 'Réponse'; v.classList.toggle('empty', !cur.input); v.classList.toggle('long', cur.input.length >= 5);
   if (isSigns()) app.querySelectorAll('.slot').forEach((s, j) => { s.textContent = cur.input[j] || '?'; s.classList.toggle('on', !!cur.input[j]); });
 }
 function key(d) {
-  if (!cur || cur.done) return;
+  if (!cur || cur.done || cur.lock) return;
   const max = isSigns() ? curP().answer.length : CONFIG.maxDigits;
   if (cur.input.length >= max) return;
   cur.input = (cur.input === '0' ? '' : cur.input) + d; showAnswer();
 }
-function del() { if (!cur || cur.done || cur.input.length <= cur.prefix.length) return; cur.input = cur.input.slice(0, -1); showAnswer(); }
-function clr() { if (!cur || cur.done) return; cur.input = cur.prefix; showAnswer(); }
+function del() { if (!cur || cur.done || cur.lock || cur.input.length <= cur.prefix.length) return; cur.input = cur.input.slice(0, -1); showAnswer(); }
+function clr() { if (!cur || cur.done || cur.lock) return; cur.input = cur.prefix; showAnswer(); }
 
 function help() {
   if (!cur || cur.done) return;
@@ -497,15 +513,15 @@ function help() {
     ${cur.prefix ? '' : `<button class="btn2" data-act="buy-reveal" ${can(pr) ? '' : 'disabled'}><span>${ico('eye')} Le premier ${isSigns() ? 'signe' : 'chiffre'}</span><span>${coin(pr)}</span></button>`}
     <span class="muted">Avec une aide, le niveau vaut 1 étoile au maximum. Le prix monte à chaque aide du jour. Tu as ${save.coins} jetons.</span></div>`;
 }
-function buyHint() { const p = helpPrice(false); if (save.coins < p) return; save.coins -= p; save.helpDay.n++; cur.help = true; cur.hintShown = true; persist(); sfx('coin'); $('#helpbox').innerHTML = ''; help(); }
+function buyHint() { const p = helpPrice(false); if (save.coins < p) return; save.coins -= p; save.helpDay.n++; cur.help = true; cur.hintShown = true; keepAttempt(); sfx('coin'); $('#helpbox').innerHTML = ''; help(); }
 function buyReveal() {
   const p = helpPrice(true); if (save.coins < p) return;
-  save.coins -= p; save.helpDay.n++; cur.help = true; persist(); sfx('coin');
+  save.coins -= p; save.helpDay.n++; cur.help = true; keepAttempt(); sfx('coin');
   cur.prefix = String(curP().answer)[0]; cur.input = cur.prefix; showAnswer(); $('#helpbox').innerHTML = '';
 }
 
 function check() {
-  if (!cur || cur.done || !cur.input) return;
+  if (!cur || cur.done || cur.lock || !cur.input) return;
   const P = curP();
   if (isSigns() && cur.input.length < P.answer.length) { buzz('light'); toast(`Il faut ${P.answer.length} signes`); return; }
   const ok = isSigns() ? cur.input === P.answer : parseInt(cur.input, 10) === P.answer;
@@ -523,8 +539,13 @@ function check() {
   app.querySelectorAll('.tries i').forEach((t, j) => t.classList.toggle('used', j < cur.errors));
   sfx('err'); buzz('bad'); shake();
   if (save.combo) save.combo = 0;
-  if (cur.errors >= CONFIG.maxTries) { cur.done = true; stopTimer(); save.failed[cur.mode.i] = true; persist(); return setTimeout(fail, 450); }
-  setTimeout(() => { if (!cur || cur.done) return; a.classList.remove('bad'); cur.input = cur.prefix; showAnswer(); }, 600);
+  const me = cur;
+  if (cur.errors >= CONFIG.maxTries) {
+    cur.done = true; stopTimer(); save.failed[cur.mode.i] = true; delete save.attempt[cur.mode.i]; persist();
+    return setTimeout(() => { if (cur === me && screen === 'level') fail(); }, 450);
+  }
+  keepAttempt(); cur.lock = true;
+  setTimeout(() => { if (cur !== me) return; cur.lock = false; if (cur.done) return; a.classList.remove('bad'); cur.input = cur.prefix; showAnswer(); }, 600);
 }
 
 /* ---------- chrono ---------- */
@@ -541,8 +562,8 @@ function startTimer(sec, onEnd) {
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 function timeUp() {
   if (!cur || cur.done) return;
-  cur.done = true; sfx('err'); buzz('bad'); if (cur.errors) save.failed[cur.mode.i] = true; persist();
-  overlay(`<div class="sheet"><h2>Temps écoulé</h2><p>Tu peux réessayer autant de fois que tu veux.</p>
+  cur.done = true; sfx('err'); buzz('bad'); keepAttempt();
+  overlay(`<div class="sheet"><h2>Temps écoulé</h2><p>Tu peux réessayer autant de fois que tu veux. ${cur.errors ? 'Tes erreurs comptent toujours.' : ''}</p>
     <button class="btn" data-act="retry">Réessayer</button><button class="btn2" data-act="map" data-w="${cur.def.w}">Niveaux</button></div>`);
 }
 function fail() {
@@ -563,8 +584,8 @@ function win() {
   const a = $('#answer'); if (a) a.classList.add('ok');
   const L = cur.def, i = cur.mode.i, secs = (performance.now() - cur.t0) / 1000;
   let st = cur.help ? 1 : cur.errors === 0 ? 3 : cur.errors === 1 ? 2 : 1;
-  if (save.failed[i] && st === 3) st = 2;
-  delete save.failed[i];
+  const capped = save.failed[i] && st === 3; if (capped) st = 2;
+  delete save.failed[i]; delete save.attempt[i];
   const prev = best(i), mult = L.boss ? 2 : 1;
   const coins = Math.max(0, CONFIG.coinsPerStars[st] - CONFIG.coinsPerStars[prev]) * mult;
   const xp = Math.max(0, st - prev) * CONFIG.xpPerStar * mult + 5;
@@ -572,9 +593,11 @@ function win() {
   if (st > prev) save.best[i] = st;
   save.coins += coins + (newFast ? CONFIG.fastBonus : 0);
   if (newFast) save.fast[i] = true;
-  if (st === 3) { save.combo++; save.bestCombo = Math.max(save.bestCombo, save.combo); } else save.combo = 0;
+  const up = st > prev; // les quêtes et le combo ne comptent que si les étoiles montent
+  if (up) { if (st === 3) { save.combo++; save.bestCombo = Math.max(save.bestCombo, save.combo); } else save.combo = 0; }
   addXP(xp);
-  quest('level'); if (st === 3) quest('perfect'); if (!cur.help) quest('nohint'); if (fast) quest('fast'); if (L.boss) quest('boss'); quest('combo', save.combo);
+  if (up) { quest('level'); if (st === 3) quest('perfect'); if (!cur.help) quest('nohint'); if (L.boss) quest('boss'); quest('combo', save.combo); }
+  if (newFast) quest('fast');
   if (i === 0) award('b1'); if (st === 3) award('p3'); if (save.combo >= 5) award('c5'); if (save.combo >= 10) award('c10');
   const nf = save.fast.filter(Boolean).length; if (nf >= 1) award('f1'); if (nf >= 10) award('f10');
   persist();
@@ -583,7 +606,8 @@ function win() {
   if (L.k === 9 && !save.chests.includes(w)) main = `<button class="btn" data-act="chest" data-w="${w}">${ico('chest')} Ouvrir le coffre</button>`;
   else if (L.k < 9) main = '<button class="btn" data-act="next">Niveau suivant</button>';
   else if (w < 9) main = `<button class="btn" data-act="${worldOpen(w + 1) ? 'map' : 'worlds'}" data-w="${w + 1}">Monde suivant</button>`;
-  const tip = st < 3 ? `<p class="muted" style="text-align:center">${cur.help ? 'Sans aide' : 'Sans erreur'}, c'est 3 étoiles.</p>` : fast ? '' : '<p class="muted" style="text-align:center">Plus vite, et tu gagnes la médaille de vitesse.</p>';
+  const why = capped ? 'Après trois erreurs, ce niveau vaut 2 étoiles au maximum. Rejoue-le plus tard pour viser 3 étoiles.' : cur.help ? 'Sans aide, c\'est 3 étoiles.' : 'Sans erreur, c\'est 3 étoiles.';
+  const tip = st < 3 ? `<p class="muted" style="text-align:center">${why}</p>` : fast ? '' : '<p class="muted" style="text-align:center">Plus vite, et tu gagnes la médaille de vitesse.</p>';
   overlay(`<div class="sheet">
     <h2>${st === 3 ? 'Parfait' : 'Résolu'}</h2>
     <div class="stars">${stars(st)}</div>
@@ -675,6 +699,7 @@ function eqSubmit() {
   if (won) { coins = CONFIG.eqRewards[st.guesses.length - 1]; save.coins += coins; addXP(50); quest('eq'); award('eq1'); if (st.guesses.length <= 3) award('eq3'); }
   persist(); renderEq(true); sfx(won ? 'win' : 'ok', won ? 2 : st.guesses.length);
   if (st.done) setTimeout(() => {
+    if (screen !== 'eq') return;
     overlay(`<div class="sheet"><h2>${won ? `Trouvée en ${st.guesses.length} essai${st.guesses.length > 1 ? 's' : ''}` : 'Pas cette fois'}</h2>
       ${won ? `<div class="gains"><span>${coin('+' + coins)}</span><span>+50 XP</span></div>` : `<div class="expl"><b>La réponse</b>${ans}</div>`}
       <p style="text-align:center">Tu as trouvé ${st.wins} équation${st.wins > 1 ? 's' : ''} sur ${st.played}.</p>
@@ -702,7 +727,8 @@ function renderCrossMenu() {
   show('crossmenu', `<div class="screen">
     <header class="bar">${back()}<div class="ttl">Mots croisés<small>Les calculs se croisent</small></div></header>
     <div class="scroll"><p class="muted" style="padding:0 4px 8px">Remplis les cases vides pour que chaque ligne et chaque colonne soit un calcul juste. On lit de gauche à droite et de haut en bas.</p>
-    ${M.CROSS_LEVELS.map((c, lv) => { const o = crossLvOpen(lv); return `<button class="rowb ${o ? '' : 'lock'}" data-act="${o ? 'cross' : 'locked'}" data-lv="${lv}" data-msg="Finis 3 grilles du niveau d'avant">${ico(o ? 'grid' : 'lock')}<span class="tx"><b>${c.name}</b><span>${o ? `Grille ${save.cross.solved[lv] + 1}, jusqu'à ${c.reward} jetons` : 'Finis 3 grilles du niveau d\'avant'}</span></span>${ico('next', 'chev')}</button>`; }).join('')}</div></div>`);
+    ${M.CROSS_LEVELS.map((c, lv) => { const o = crossLvOpen(lv); return `<button class="rowb ${o ? '' : 'lock'}" data-act="${o ? 'cross' : 'locked'}" data-lv="${lv}" data-msg="Finis 3 grilles du niveau d'avant">${ico(o ? 'grid' : 'lock')}<span class="tx"><b>${c.name}</b><span>${o ? `Grille ${save.cross.solved[lv] + 1}, jusqu'à ${c.reward} jetons` : 'Finis 3 grilles du niveau d\'avant'}</span></span>${ico('next', 'chev')}</button>`; }).join('')}
+    <p class="muted" style="padding:12px 4px">Jetons gagnés aujourd'hui : ${save.cross.day === dayStr() ? save.cross.dayCoins : 0} sur ${CONFIG.crossDayCap}.</p></div></div>`);
 }
 function startCross(lv) {
   const g = M.crossGenerate(lv, save.cross.solved[lv]);
@@ -745,14 +771,16 @@ function xCheck() {
   }
   xs.done = true;
   const st = xs.errors === 0 ? 3 : xs.errors === 1 ? 2 : 1, cfg = M.CROSS_LEVELS[xs.lv];
-  const coins = Math.round(cfg.reward * [0, .4, .7, 1][st]);
-  save.coins += coins; save.cross.solved[xs.lv]++; addXP(cfg.reward);
+  if (save.cross.day !== dayStr()) { save.cross.day = dayStr(); save.cross.dayCoins = 0; }
+  const coins = Math.max(0, Math.min(Math.round(cfg.reward * [0, .4, .7, 1][st]), CONFIG.crossDayCap - save.cross.dayCoins));
+  save.cross.dayCoins += coins; save.coins += coins; save.cross.solved[xs.lv]++; addXP(cfg.reward);
   quest('cross'); const tot = save.cross.solved.reduce((a, b) => a + b, 0); award('x1'); if (tot >= 10) award('x10');
   persist();
   overlay(`<div class="sheet"><h2>${st === 3 ? 'Parfait' : 'Résolu'}</h2>
     <div class="stars">${stars(st)}</div>
     <div class="gains"><span>${coin('+' + coins)}</span><span>+${cfg.reward} XP</span></div>
     ${xs.lv < 3 && save.cross.solved[xs.lv] === 3 ? `<p style="text-align:center">Niveau ${M.CROSS_LEVELS[xs.lv + 1].name} ouvert.</p>` : ''}
+    ${save.cross.dayCoins >= CONFIG.crossDayCap ? '<p style="text-align:center">Tu as gagné tous les jetons de mots croisés du jour. Les grilles rapportent encore de l\'XP.</p>' : ''}
     <button class="btn" data-act="cross" data-lv="${xs.lv}">Grille suivante</button><button class="btn2" data-act="crossmenu">Changer de niveau</button></div>`);
   sfx('win', 1); buzz('mid');
 }
@@ -805,7 +833,7 @@ function rushEnd() {
   const rec = sc > r.best; if (rec) r.best = sc; r.dayBest = Math.max(r.dayBest, sc);
   const coins = Math.max(0, Math.min(sc * CONFIG.rush.coinsPer, CONFIG.rush.dayCap - r.dayCoins)); r.dayCoins += coins; save.coins += coins;
   addXP(sc * 5); quest('rush', sc); if (sc >= 15) award('r15'); persist();
-  screen = 'rushstart';
+  renderRushStart();
   overlay(`<div class="sheet"><h2>${rec && sc ? 'Nouveau record' : 'Temps écoulé'}</h2><div class="big">${sc}</div>
     <p style="text-align:center">${sc > 1 ? 'énigmes résolues' : 'énigme résolue'}</p>
     <div class="gains"><span>${coin('+' + coins)}</span><span>+${sc * 5} XP</span><span>${ico('medal')} ${r.best}</span></div>
@@ -964,7 +992,12 @@ app.addEventListener('click', e => {
     case 'shop': tab = 0; renderShop(); break;
     case 'coll': tab = 0; renderColl(); break;
     case 'tab': tab = +b.dataset.j; screen === 'shop' ? renderShop() : renderColl(); break;
-    case 'buy': buy(b.dataset.k, b.dataset.id); break;
+    case 'buy': {
+      const k = b.dataset.k, id = b.dataset.id, name = k === 'freeze' ? 'un gel de série' : k === 'theme' ? `le thème ${CONFIG.themes.find(t => t.id === id).n}` : `les cases ${CONFIG.tiles.find(t => t.id === id).n}`;
+      overlay(`<div class="sheet"><h2>Acheter ?</h2><p style="text-align:center">Acheter ${name} pour ${CONFIG.shop[id]} jetons ?</p><button class="btn" data-act="buy-yes" data-k="${k}" data-id="${id}">Acheter</button><button class="btn2" data-act="close">Annuler</button></div>`);
+      break;
+    }
+    case 'buy-yes': b.closest('.overlay').remove(); buy(b.dataset.k, b.dataset.id); break;
     case 'equip': equip(b.dataset.k, b.dataset.id); break;
     case 'settings': renderSettings(); break;
     case 'toggle-vibe': save.vibe = !save.vibe; persist(); renderSettings(); break;
