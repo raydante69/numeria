@@ -1,8 +1,9 @@
 # Numéria
 
-Jeu d'énigmes de maths et de logique pour Android. Monde 1 : 10 niveaux.
+Jeu d'énigmes de maths et de logique pour Android : 10 mondes, 100 niveaux, défi du jour, série de jours, coffres, badges, combos et mode infini.
 
-- Le jeu : `docs/index.html` (tous les réglages et les niveaux sont dans `CONFIG`, en haut du script)
+- Le jeu : `docs/index.html` (réglages dans `CONFIG`, en haut du script)
+- Les 100 niveaux : `docs/levels.js` (les réponses sont calculées toutes seules)
 - Le projet Android : dossier `android/`
 - Les images de l'icône : dossier `assets/`
 
@@ -19,7 +20,9 @@ Jeu d'énigmes de maths et de logique pour Android. Monde 1 : 10 niveaux.
 
 L'icône Numéria apparaît sur ton écran d'accueil. Le jeu marche sans internet.
 
-Pour une nouvelle version : refais la même chose, elle remplace l'ancienne et garde ta progression.
+**Mises à jour** : le jeu affiche « Nouvelle version disponible » sur l'accueil. Touche-le, puis installe le fichier : il remplace l'ancienne version et garde ta progression.
+
+> Une seule fois : si ta version a été installée avant le 29 novembre 2026, désinstalle-la avant d'installer la nouvelle (la clé de signature a changé).
 
 ## 2. Le faire tester à des amis (Firebase App Tester, gratuit)
 
@@ -49,7 +52,7 @@ Attention : avec un **compte personnel**, Google demande d'abord un **test ferm�
 
 Étapes :
 1. Sur l'ordinateur : `npm install` puis `npm run android` (Android Studio s'ouvre).
-2. Menu **Build** → **Generate Signed App Bundle / APK** → **Android App Bundle** → crée une clé.
+2. Menu **Build** → **Generate Signed App Bundle / APK** → **Android App Bundle** → crée une **nouvelle** clé (pas `numeria-test.keystore`, qui est publique et sert seulement aux tests).
    **Garde cette clé et son mot de passe en lieu sûr : sans elle, plus de mise à jour possible.**
 3. Sur **play.google.com/console** : crée l'application et remplis la fiche (captures, description, âge).
    Lien de confidentialité : `https://raydante69.github.io/numeria/confidentialite.html` — données collectées : **aucune**.
@@ -58,8 +61,8 @@ Attention : avec un **compte personnel**, Google demande d'abord un **test ferm�
 
 ## 5. Modifier le jeu
 
-1. Change `docs/index.html`.
-2. Dans `docs/sw.js`, change `numeria-v1` en `numeria-v2` (puis v3, v4…) pour mettre à jour la version web.
+1. Change `docs/index.html` ou `docs/levels.js`.
+2. Dans `docs/sw.js`, augmente le numéro de `numeria-v2` (v3, v4…) pour mettre à jour la version web.
 3. Envoie sur GitHub : un nouvel APK est fabriqué tout seul.
 
 ## 6. Changer l'icône

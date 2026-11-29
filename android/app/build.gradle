@@ -7,8 +7,9 @@ android {
         applicationId "com.raydante.numeria"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Numéro de version : augmente tout seul à chaque fabrication sur GitHub
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        versionName "1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,7 +17,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Clé de TEST fixe : permet d'installer les mises à jour par-dessus l'ancienne version.
+    // Pour le Play Store, utiliser une autre clé, gardée secrète.
+    signingConfigs {
+        test {
+            storeFile file('numeria-test.keystore')
+            storePassword 'numeria'
+            keyAlias 'numeria'
+            keyPassword 'numeria'
+        }
+    }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.test
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

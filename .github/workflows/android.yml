@@ -41,5 +41,5 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk numeria.apk
           gh release delete derniere-version --yes --cleanup-tag || true
           gh release create derniere-version numeria.apk --latest \
-            --title "Numéria — dernière version" \
+            --title "Numéria 1.${{ github.run_number }}" \
             --notes "Sur ton téléphone Android : télécharge numeria.apk, ouvre-le, puis touche Installer."
